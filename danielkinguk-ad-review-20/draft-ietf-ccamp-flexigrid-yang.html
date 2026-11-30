@@ -1661,7 +1661,8 @@ module ietf-flexi-grid-topology {
   import ietf-layer0-types {
     prefix "l0-types";
     reference
-      "RFC YYYY: A YANG Data Model for Layer 0 Types";
+      "RFC YYYY: Common YANG Data Types for Layer 0 Optical
+       Networks";
   }
   /* Note: The RFC Editor will replace YYYY with the number assigned
      to the RFC once draft-ietf-ccamp-rfc9093-bis becomes an RFC.*/
@@ -1683,7 +1684,7 @@ module ietf-flexi-grid-topology {
              &lt;mailto:zhenghaomian@huawei.com&gt;
 
      Editor: Daniel King
-             &lt;mailto:d.king@lancaster.ac.uk&gt;
+             &lt;mailto:daniel@olddog.co.uk&gt;
 
      Editor: Young Lee
              &lt;mailto:younglee.tx@gmail.com&gt;";
@@ -1697,7 +1698,7 @@ module ietf-flexi-grid-topology {
      The model fully conforms to the Network Management Datastore
      Architecture (NMDA).
 
-     Copyright (c) 2023 IETF Trust and the persons identified
+     Copyright (c) 2026 IETF Trust and the persons identified
      as authors of the code.  All rights reserved.
 
      Redistribution and use in source and binary forms, with
@@ -1706,6 +1707,10 @@ module ietf-flexi-grid-topology {
      BSD License set forth in Section 4.c of the IETF Trust's
      Legal Provisions Relating to IETF Documents
      (https://trustee.ietf.org/license-info).
+
+     All revisions of IETF and IANA published modules can be found
+     at the YANG Parameters registry group
+     (https://www.iana.org/assignments/yang-parameters).
 
      This version of this YANG module is part of RFC XXXX; see
      the RFC itself for full legal notices.
@@ -1722,7 +1727,7 @@ module ietf-flexi-grid-topology {
       RFC 7699: Generalized Labels for the Flexi-Grid in Lambda
         Switch Capable (LSC) Label Switching Routers.";
 
-  revision 2023-12-15 {
+  revision 2026-11-30 {
     description
       "Initial Version";
     reference
@@ -1771,11 +1776,11 @@ module ietf-flexi-grid-topology {
 
   augment "/nw:networks/nw:network/nw:node/tet:te"
         + "/tet:te-node-attributes" {
-    when "/nw:networks/nw:network/nw:network-types"
-       + "/tet:te-topology/flexgt:flexi-grid-topology" {
+    when "../../../nw:network-types/tet:te-topology/"
+       + "flexgt:flexi-grid-topology" {
       description
-      "Augmentation parameters apply only for networks with
-       flexi-grid topology type.";
+        "Augmentation parameters apply only for networks with
+         flexi-grid topology type.";
     }
     description "Augment TE node attributes.";
     container flexi-grid-node {
