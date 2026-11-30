@@ -5,14 +5,14 @@
 CCAMP Working Group                               J. E. Lopez de Vergara
 Internet-Draft                                               Naudit HPCN
 Intended status: Standards Track                     D. Perdices Burrero
-Expires: 6 August 2026                    Universidad Autonoma de Madrid
+Expires: 3 June 2027                      Universidad Autonoma de Madrid
                                                                  D. King
                                                       Old Dog Consulting
                                                                   Y. Lee
                                                                  Samsung
                                                                 H. Zheng
                                                      Huawei Technologies
-                                                         2 February 2026
+                                                        30 November 2026
 
 
            A YANG Data Model for Flexi-Grid Optical Networks
@@ -21,10 +21,10 @@ Expires: 6 August 2026                    Universidad Autonoma de Madrid
 Abstract
 
    This document defines a YANG module for managing flexi-grid optical
-   networks.  The model defined in this document specifies a flexi-grid
-   traffic engineering database that is used to describe the topology of
-   a flexi-grid network.  It is based on and augments existing YANG
-   models that describe network and traffic engineering topologies.
+   networks.  The model defined in this document describes the traffic
+   engineering topology of a flexi-grid network.  It is based on and
+   augments existing YANG models that describe network and traffic
+   engineering topologies.
 
 About This Document
 
@@ -59,7 +59,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 6 August 2026.
+   This Internet-Draft will expire on 3 June 2027.
 
 Copyright Notice
 
@@ -79,21 +79,21 @@ Table of Contents
 
    1.  Introduction
    2.  Terminology
+     2.1.  Requirements Language
    3.  Tree Diagram
      3.1.  Prefixes in Data Node Names
    4.  Example of Use
-   5.  YANG Data Model for Flexi-Grid Topology
-     5.1.  Flexi-Grid Topology Data Model Overview
-     5.2.  Augmentations for Flexi-Grid Topology and Node
-     5.3.  Bandwidth Augmentation
-     5.4.  Label Augmentation
-   6.  YANG Model (Tree Structure) for Flexi-Grid Topology
-   7.  The YANG Code for Flexi-grid topology
-   8.  Security Considerations
-   9.  IANA Considerations
-   10. References
-     10.1.  Normative References
-     10.2.  Informative References
+   5.  Overview of the Flexi-Grid Topology Model
+     5.1.  Augmentations for Flexi-Grid Topology and Node
+     5.2.  Bandwidth Augmentation
+     5.3.  Label Augmentation
+   6.  YANG Module for Flexi-Grid Topology
+   7.  Security Considerations
+   8.  IANA Considerations
+   9.  References
+     9.1.  Normative References
+     9.2.  Informative References
+   Appendix A.  Tree Diagram of the Flexi-Grid Topology Model
    Acknowledgments
    Contributors
    Authors' Addresses
@@ -124,16 +124,17 @@ Table of Contents
 
    This document identifies the flexi-grid components, parameters, and
    their values.  It characterizes the features and the performances of
-   the flexi-grid elements.  For this, it augments [RFC8795], and
-   imports the generic Layer 0 types and use of "media-channel" defined
-   in [I-D.ietf-ccamp-rfc9093-bis].
+   the flexi-grid elements.  For this, it augments the ietf-te-topology
+   model [RFC8795] and uses the Layer 0 types and groupings defined in
+   [I-D.ietf-ccamp-rfc9093-bis].
 
    An application example in Section 4 is also provided to better
    understand the utility of this YANG model.
 
-   A partner document defines a second YANG module that described flexi-
-   grid tunnels, i.e., the paths from source to destination through a
-   number of intermediate nodes [I-D.ietf-ccamp-flexigrid-tunnel-yang].
+   A companion document [I-D.ietf-ccamp-wdm-tunnel-yang] defines a YANG
+   data model for WDM tunnels, including flexi-grid tunnels, i.e., the
+   paths from source to destination through a number of intermediate
+   nodes.
 
    Impairment-aware traffic engineering topology is described in
    [I-D.ietf-ccamp-optical-impairment-topology-yang].
@@ -146,8 +147,9 @@ Table of Contents
    Refer to [RFC7698] and [RFC7699] for the key terms used in this
    document.
 
-   The following terms are defined in [RFC7950] and are not redefined
-   here:
+   The terminology for describing YANG data models is found in
+   [RFC7950].  The following terms are defined in [RFC7950] and are not
+   redefined here:
 
    *  client
 
@@ -166,8 +168,26 @@ Table of Contents
 
    *  state data
 
-   The terminology for describing YANG data models is found in
-   [RFC7950].
+   The following terms are defined in [RFC8795] and are not redefined
+   here:
+
+   *  TE topology
+
+   *  TE node
+
+   *  TE link
+
+   *  Link Termination Point (LTP)
+
+   *  Tunnel Termination Point (TTP)
+
+2.1.  Requirements Language
+
+   The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
+   "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and
+   "OPTIONAL" in this document are to be interpreted as described in
+   BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all
+   capitals, as shown here.
 
 3.  Tree Diagram
 
@@ -182,31 +202,35 @@ Table of Contents
    corresponding YANG imported modules, as shown in Table 1.  It uses
    prefixes from [I-D.ietf-ccamp-rfc9093-bis], [RFC8345], and [RFC8795].
 
-            +==========+==========================+===========+
-            | Prefix   | YANG module              | Reference |
-            +==========+==========================+===========+
-            | l0-types | ietf-layer0-types        | [RFCYYYY] |
-            +----------+--------------------------+-----------+
-            | flexgt   | ietf-flexi-grid-topology | RFC XXXX  |
-            +----------+--------------------------+-----------+
-            | nw       | ietf-network             | [RFC8345] |
-            +----------+--------------------------+-----------+
-            | nt       | ietf-network-topology    | [RFC8345] |
-            +----------+--------------------------+-----------+
-            | tet      | ietf-te-topology         | [RFC8795] |
-            +----------+--------------------------+-----------+
+   +========+==========================+==============================+
+   |Prefix  | YANG module              | Reference                    |
+   +========+==========================+==============================+
+   |l0-types| ietf-layer0-types        | [I-D.ietf-ccamp-rfc9093-bis] |
+   +--------+--------------------------+------------------------------+
+   |flexgt  | ietf-flexi-grid-topology | RFC XXXX                     |
+   +--------+--------------------------+------------------------------+
+   |nw      | ietf-network             | [RFC8345]                    |
+   +--------+--------------------------+------------------------------+
+   |nt      | ietf-network-topology    | [RFC8345]                    |
+   +--------+--------------------------+------------------------------+
+   |tet     | ietf-te-topology         | [RFC8795]                    |
+   +--------+--------------------------+------------------------------+
 
-              Table 1: Prefixes and corresponding YANG modules
+             Table 1: Prefixes and corresponding YANG modules
 
-   RFC Editor Note: Please replace XXXX with the RFC number assigned to
-   this document.  Please replace YYYY with the RFC numbers assigned to
-   [I-D.ietf-ccamp-rfc9093-bis].  Please remove this note.
+   [Note to RFC Editor: Throughout this document, including the YANG
+   module, please replace XXXX with the RFC number assigned to this
+   document and YYYY with the RFC number assigned to
+   [I-D.ietf-ccamp-rfc9093-bis], and update the revision date of the
+   YANG module to the date of publication.  Please remove this note.]
 
 4.  Example of Use
 
-   In order to explain how this model is used, we provide the following
-   example.  An optical network usually has multiple transponders,
-   switches (nodes) and links.  Figure 1 shows a simple topology.
+   This section illustrates how the flexi-grid topology model is used to
+   describe a network, so that the role of the augmentations defined in
+   this document can be understood.  An optical network usually has
+   multiple transponders, switches (nodes) and links.  Figure 1 shows a
+   simple topology.
 
         +----------+                                        +----------+
         |  Flexi-  |                                        | Flexi-   |
@@ -227,35 +251,34 @@ Table of Contents
 
                         Figure 1: Topology Example
 
-   In order to configure a flexi-grid network to interconnect
-   transponders A and E, first of all we have to populate the flexi-grid
-   topology YANG model with all elements in the network:
+   To describe a flexi-grid network that interconnects transponders A
+   and E, the flexi-grid topology YANG model is populated with all the
+   elements of the network:
 
-   *  We define the transponders within nodes A and E as tunnel
-      termination points (TTPs) and provide their internal local link
-      connectivity towards the node interfaces.  We also provide the
-      identifiers, addresses and interfaces of nodes A and B.
+   *  The transponders within nodes A and E are represented as Tunnel
+      Termination Points (TTPs), together with their local link
+      connectivity towards the node interfaces.  The identifiers,
+      addresses and interfaces of nodes A and E are also provided.
 
-   *  We do the same for the nodes B, C and D, providing their
-      identifiers, addresses and interfaces, as well as the internal
-      connectivity matrix between interfaces.
+   *  Nodes B, C and D are described in the same way, with their
+      identifiers, addresses and interfaces, as well as the connectivity
+      matrix between their interfaces.
 
-   *  Then, we also define the links 1 to 5 that interconnect nodes,
-      indicating which flexi-grid labels are available.
+   *  Links 1 to 5, which interconnect the nodes, are described together
+      with the flexi-grid labels that are available on each of them.
 
-   *  Other information, such as the slot frequency and granularity are
+   *  Other information, such as the slot frequency and granularity, is
       also provided.
 
-5.  YANG Data Model for Flexi-Grid Topology
-
-5.1.  Flexi-Grid Topology Data Model Overview
+5.  Overview of the Flexi-Grid Topology Model
 
    This document describes the data model for flexi-grid topology.  As a
-   classic traffic engineering (TE) technology, flexi-grid provides WDM
-   switching in transport network.  Therefore the YANG module presented
-   in this document augments from a more generic TE network topology
-   data model, i.e., the ietf-te-topology, as specified in [RFC8795],
-   following the guidelines provided in section 6 of [RFC8795].
+   classic traffic engineering (TE) technology, flexi-grid provides
+   Wavelength Division Multiplexing (WDM) switching in transport
+   networks.  Therefore the YANG module presented in this document
+   augments a more generic TE network topology data model, i.e., the
+   ietf-te-topology, as specified in [RFC8795], following the guidelines
+   provided in Section 6 of [RFC8795].
 
    Common types, identities, and groupings defined in
    [I-D.ietf-ccamp-rfc9093-bis] are reused in this document.
@@ -281,7 +304,7 @@ Table of Contents
    the model presented in this document only specifies the technology-
    specific attributes/information.
 
-   The flexi-grid specific attributes and label format is defined in
+   The flexi-grid specific attributes and label format are defined in
    [RFC7699], including the grid type, nominal central frequency
    granularity, slot width granularity, n and m parameters.  A
    collection of common data types have also been specified in
@@ -292,10 +315,14 @@ Table of Contents
    conforms to the Network Management Datastore Architecture (NMDA)
    defined in [RFC8342].
 
-5.2.  Augmentations for Flexi-Grid Topology and Node
+   The following subsections describe the augmentations using excerpts
+   of the tree diagram.  The complete tree diagram of the module is
+   provided in Appendix A.
 
-   There are a few characteristics augmenting to the generic TE
-   topology.
+5.1.  Augmentations for Flexi-Grid Topology and Node
+
+   This module adds a small number of flexi-grid specific attributes to
+   the generic TE topology.
 
    Following the guidelines in [RFC8795], a flexi-grid-topology network-
    type is specified as the indicator of flexi-grid in the topology as
@@ -314,23 +341,23 @@ Table of Contents
                      /tet:te-node-attributes:
                +--rw flexi-grid-node!
 
-                   Figure 4: Flex-Grid Node Augmentation
+                   Figure 4: Flexi-Grid Node Augmentation
 
    It is assumed that all the flexi-grid nodes are reconfigurable.
 
-5.3.  Bandwidth Augmentation
+5.2.  Bandwidth Augmentation
 
    No bandwidth augmentations are needed for this YANG module.
 
    As described in Section 4.2 of [RFC7699], there is some overlap
    between bandwidth and label in Layer 0.
 
-   The flexi-grid label resource information described in Section 5.4,
+   The flexi-grid label resource information described in Section 5.3,
    is sufficient to also describe the spectrum resources within a flexi-
    grid network.  Therefore, the model does not define any augmentation
    for the te-bandwidth containers defined in [RFC8795].
 
-5.4.  Label Augmentation
+5.3.  Label Augmentation
 
    The model augments all the occurrences of the label-restriction list
    in [RFC8795] with flexi-grid technology specific attributes using the
@@ -343,1037 +370,22 @@ Table of Contents
    flexi-grid-label-hop and flexi-grid-label-step groupings defined in
    [I-D.ietf-ccamp-rfc9093-bis].
 
-6.  YANG Model (Tree Structure) for Flexi-Grid Topology
+   Apart from the flexi-grid-topology network type itself, the
+   augmentations of the data nodes that are located within a network are
+   conditional: they are valid only when the flexi-grid-topology network
+   type is present in the network that contains them.  The augmentations
+   of the TE link templates carry no such condition.  The templates are
+   located under /nw:networks/tet:te/tet:templates, that is, outside any
+   network, and therefore there is no network type against which a
+   condition could be evaluated.
 
-   module: ietf-flexi-grid-topology
+6.  YANG Module for Flexi-Grid Topology
 
-     augment /nw:networks/nw:network/nw:network-types/tet:te-topology:
-       +--rw flexi-grid-topology!
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:te-node-attributes:
-       +--rw flexi-grid-node!
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:te-node-attributes/tet:connectivity-matrices
-               /tet:label-restrictions/tet:label-restriction:
-       +--rw flexi-grid-label-range!
-          +--rw grid-type?    identityref
-          +--rw priority?     uint8
-          +--rw flexi-grid
-             +--rw slot-width-granularity?   identityref
-             +--rw min-slot-width-factor?    uint16
-             +--rw max-slot-width-factor?    uint16
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:te-node-attributes/tet:connectivity-matrices
-               /tet:connectivity-matrix/tet:from/tet:label-restrictions
-               /tet:label-restriction:
-       +--rw flexi-grid-label-range!
-          +--rw grid-type?    identityref
-          +--rw priority?     uint8
-          +--rw flexi-grid
-             +--rw slot-width-granularity?   identityref
-             +--rw min-slot-width-factor?    uint16
-             +--rw max-slot-width-factor?    uint16
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:te-node-attributes/tet:connectivity-matrices
-               /tet:connectivity-matrix/tet:to/tet:label-restrictions
-               /tet:label-restriction:
-       +--rw flexi-grid-label-range!
-          +--rw grid-type?    identityref
-          +--rw priority?     uint8
-          +--rw flexi-grid
-             +--rw slot-width-granularity?   identityref
-             +--rw min-slot-width-factor?    uint16
-             +--rw max-slot-width-factor?    uint16
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:information-source-entry/tet:connectivity-matrices
-               /tet:label-restrictions/tet:label-restriction:
-       +--ro flexi-grid-label-range!
-          +--ro grid-type?    identityref
-          +--ro priority?     uint8
-          +--ro flexi-grid
-             +--ro slot-width-granularity?   identityref
-             +--ro min-slot-width-factor?    uint16
-             +--ro max-slot-width-factor?    uint16
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:information-source-entry/tet:connectivity-matrices
-               /tet:connectivity-matrix/tet:from/tet:label-restrictions
-               /tet:label-restriction:
-       +--ro flexi-grid-label-range!
-          +--ro grid-type?    identityref
-          +--ro priority?     uint8
-          +--ro flexi-grid
-             +--ro slot-width-granularity?   identityref
-             +--ro min-slot-width-factor?    uint16
-             +--ro max-slot-width-factor?    uint16
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:information-source-entry/tet:connectivity-matrices
-               /tet:connectivity-matrix/tet:to/tet:label-restrictions
-               /tet:label-restriction:
-       +--ro flexi-grid-label-range!
-          +--ro grid-type?    identityref
-          +--ro priority?     uint8
-          +--ro flexi-grid
-             +--ro slot-width-granularity?   identityref
-             +--ro min-slot-width-factor?    uint16
-             +--ro max-slot-width-factor?    uint16
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:tunnel-termination-point
-               /tet:local-link-connectivities/tet:label-restrictions
-               /tet:label-restriction:
-       +--rw flexi-grid-label-range!
-          +--rw grid-type?    identityref
-          +--rw priority?     uint8
-          +--rw flexi-grid
-             +--rw slot-width-granularity?   identityref
-             +--rw min-slot-width-factor?    uint16
-             +--rw max-slot-width-factor?    uint16
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:tunnel-termination-point
-               /tet:local-link-connectivities
-               /tet:local-link-connectivity/tet:label-restrictions
-               /tet:label-restriction:
-       +--rw flexi-grid-label-range!
-          +--rw grid-type?    identityref
-          +--rw priority?     uint8
-          +--rw flexi-grid
-             +--rw slot-width-granularity?   identityref
-             +--rw min-slot-width-factor?    uint16
-             +--rw max-slot-width-factor?    uint16
-     augment /nw:networks/nw:network/nt:link/tet:te
-               /tet:te-link-attributes/tet:label-restrictions
-               /tet:label-restriction:
-       +--rw flexi-grid-label-range!
-          +--rw grid-type?    identityref
-          +--rw priority?     uint8
-          +--rw flexi-grid
-             +--rw slot-width-granularity?   identityref
-             +--rw min-slot-width-factor?    uint16
-             +--rw max-slot-width-factor?    uint16
-     augment /nw:networks/nw:network/nt:link/tet:te
-               /tet:information-source-entry/tet:label-restrictions
-               /tet:label-restriction:
-       +--ro flexi-grid-label-range!
-          +--ro grid-type?    identityref
-          +--ro priority?     uint8
-          +--ro flexi-grid
-             +--ro slot-width-granularity?   identityref
-             +--ro min-slot-width-factor?    uint16
-             +--ro max-slot-width-factor?    uint16
-     augment /nw:networks/tet:te/tet:templates/tet:link-template
-               /tet:te-link-attributes/tet:label-restrictions
-               /tet:label-restriction:
-       +--rw flexi-grid-label-range!
-          +--rw grid-type?    identityref
-          +--rw priority?     uint8
-          +--rw flexi-grid
-             +--rw slot-width-granularity?   identityref
-             +--rw min-slot-width-factor?    uint16
-             +--rw max-slot-width-factor?    uint16
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:te-node-attributes/tet:connectivity-matrices
-               /tet:label-restrictions/tet:label-restriction
-               /tet:label-start/tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--rw flexi-n?   flexi-n
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:te-node-attributes/tet:connectivity-matrices
-               /tet:label-restrictions/tet:label-restriction
-               /tet:label-end/tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--rw flexi-n?   flexi-n
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:te-node-attributes/tet:connectivity-matrices
-               /tet:label-restrictions/tet:label-restriction
-               /tet:label-step/tet:technology:
-       +--:(flexi-grid)
-          o--rw flexi-grid-channel-spacing?   identityref
-          +--rw flexi-ncfg?                   identityref
-          +--rw flexi-n-step?                 uint8
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:te-node-attributes/tet:connectivity-matrices
-               /tet:underlay/tet:primary-path/tet:path-element/tet:type
-               /tet:label/tet:label-hop/tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--rw (single-or-super-channel)?
-             +--:(single)
-             |  +--rw flexi-n?              flexi-n
-             |  +--rw flexi-m?              flexi-m
-             o--:(super)
-             |  o--rw subcarrier-flexi-n* [flexi-n]
-             |     +--rw flexi-n    flexi-n
-             |     +--rw flexi-m?   flexi-m
-             +--:(multi)
-                +--rw frequency-slots
-                   +--rw frequency-slot* [flexi-n]
-                      +--rw flexi-n    flexi-n
-                      +--rw flexi-m?   flexi-m
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:te-node-attributes/tet:connectivity-matrices
-               /tet:underlay/tet:backup-path/tet:path-element/tet:type
-               /tet:label/tet:label-hop/tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--rw (single-or-super-channel)?
-             +--:(single)
-             |  +--rw flexi-n?              flexi-n
-             |  +--rw flexi-m?              flexi-m
-             o--:(super)
-             |  o--rw subcarrier-flexi-n* [flexi-n]
-             |     +--rw flexi-n    flexi-n
-             |     +--rw flexi-m?   flexi-m
-             +--:(multi)
-                +--rw frequency-slots
-                   +--rw frequency-slot* [flexi-n]
-                      +--rw flexi-n    flexi-n
-                      +--rw flexi-m?   flexi-m
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:te-node-attributes/tet:connectivity-matrices
-               /tet:optimizations/tet:algorithm/tet:metric
-               /tet:optimization-metric
-               /tet:explicit-route-exclude-objects
-               /tet:route-object-exclude-object/tet:type/tet:label
-               /tet:label-hop/tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--rw (single-or-super-channel)?
-             +--:(single)
-             |  +--rw flexi-n?              flexi-n
-             |  +--rw flexi-m?              flexi-m
-             o--:(super)
-             |  o--rw subcarrier-flexi-n* [flexi-n]
-             |     +--rw flexi-n    flexi-n
-             |     +--rw flexi-m?   flexi-m
-             +--:(multi)
-                +--rw frequency-slots
-                   +--rw frequency-slot* [flexi-n]
-                      +--rw flexi-n    flexi-n
-                      +--rw flexi-m?   flexi-m
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:te-node-attributes/tet:connectivity-matrices
-               /tet:optimizations/tet:algorithm/tet:metric
-               /tet:optimization-metric
-               /tet:explicit-route-include-objects
-               /tet:route-object-include-object/tet:type/tet:label
-               /tet:label-hop/tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--rw (single-or-super-channel)?
-             +--:(single)
-             |  +--rw flexi-n?              flexi-n
-             |  +--rw flexi-m?              flexi-m
-             o--:(super)
-             |  o--rw subcarrier-flexi-n* [flexi-n]
-             |     +--rw flexi-n    flexi-n
-             |     +--rw flexi-m?   flexi-m
-             +--:(multi)
-                +--rw frequency-slots
-                   +--rw frequency-slot* [flexi-n]
-                      +--rw flexi-n    flexi-n
-                      +--rw flexi-m?   flexi-m
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:te-node-attributes/tet:connectivity-matrices
-               /tet:path-properties/tet:path-route-objects
-               /tet:path-route-object/tet:type/tet:label/tet:label-hop
-               /tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--ro (single-or-super-channel)?
-             +--:(single)
-             |  +--ro flexi-n?              flexi-n
-             |  +--ro flexi-m?              flexi-m
-             o--:(super)
-             |  o--ro subcarrier-flexi-n* [flexi-n]
-             |     +--ro flexi-n    flexi-n
-             |     +--ro flexi-m?   flexi-m
-             +--:(multi)
-                +--ro frequency-slots
-                   +--ro frequency-slot* [flexi-n]
-                      +--ro flexi-n    flexi-n
-                      +--ro flexi-m?   flexi-m
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:te-node-attributes/tet:connectivity-matrices
-               /tet:connectivity-matrix/tet:from/tet:label-restrictions
-               /tet:label-restriction/tet:label-start/tet:te-label
-               /tet:technology:
-       +--:(flexi-grid)
-          +--rw flexi-n?   flexi-n
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:te-node-attributes/tet:connectivity-matrices
-               /tet:connectivity-matrix/tet:from/tet:label-restrictions
-               /tet:label-restriction/tet:label-end/tet:te-label
-               /tet:technology:
-       +--:(flexi-grid)
-          +--rw flexi-n?   flexi-n
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:te-node-attributes/tet:connectivity-matrices
-               /tet:connectivity-matrix/tet:from/tet:label-restrictions
-               /tet:label-restriction/tet:label-step/tet:technology:
-       +--:(flexi-grid)
-          o--rw flexi-grid-channel-spacing?   identityref
-          +--rw flexi-ncfg?                   identityref
-          +--rw flexi-n-step?                 uint8
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:te-node-attributes/tet:connectivity-matrices
-               /tet:connectivity-matrix/tet:to/tet:label-restrictions
-               /tet:label-restriction/tet:label-start/tet:te-label
-               /tet:technology:
-       +--:(flexi-grid)
-          +--rw flexi-n?   flexi-n
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:te-node-attributes/tet:connectivity-matrices
-               /tet:connectivity-matrix/tet:to/tet:label-restrictions
-               /tet:label-restriction/tet:label-end/tet:te-label
-               /tet:technology:
-       +--:(flexi-grid)
-          +--rw flexi-n?   flexi-n
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:te-node-attributes/tet:connectivity-matrices
-               /tet:connectivity-matrix/tet:to/tet:label-restrictions
-               /tet:label-restriction/tet:label-step/tet:technology:
-       +--:(flexi-grid)
-          o--rw flexi-grid-channel-spacing?   identityref
-          +--rw flexi-ncfg?                   identityref
-          +--rw flexi-n-step?                 uint8
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:te-node-attributes/tet:connectivity-matrices
-               /tet:connectivity-matrix/tet:underlay/tet:primary-path
-               /tet:path-element/tet:type/tet:label/tet:label-hop
-               /tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--rw (single-or-super-channel)?
-             +--:(single)
-             |  +--rw flexi-n?              flexi-n
-             |  +--rw flexi-m?              flexi-m
-             o--:(super)
-             |  o--rw subcarrier-flexi-n* [flexi-n]
-             |     +--rw flexi-n    flexi-n
-             |     +--rw flexi-m?   flexi-m
-             +--:(multi)
-                +--rw frequency-slots
-                   +--rw frequency-slot* [flexi-n]
-                      +--rw flexi-n    flexi-n
-                      +--rw flexi-m?   flexi-m
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:te-node-attributes/tet:connectivity-matrices
-               /tet:connectivity-matrix/tet:underlay/tet:backup-path
-               /tet:path-element/tet:type/tet:label/tet:label-hop
-               /tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--rw (single-or-super-channel)?
-             +--:(single)
-             |  +--rw flexi-n?              flexi-n
-             |  +--rw flexi-m?              flexi-m
-             o--:(super)
-             |  o--rw subcarrier-flexi-n* [flexi-n]
-             |     +--rw flexi-n    flexi-n
-             |     +--rw flexi-m?   flexi-m
-             +--:(multi)
-                +--rw frequency-slots
-                   +--rw frequency-slot* [flexi-n]
-                      +--rw flexi-n    flexi-n
-                      +--rw flexi-m?   flexi-m
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:te-node-attributes/tet:connectivity-matrices
-               /tet:connectivity-matrix/tet:optimizations/tet:algorithm
-               /tet:metric/tet:optimization-metric
-               /tet:explicit-route-exclude-objects
-               /tet:route-object-exclude-object/tet:type/tet:label
-               /tet:label-hop/tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--rw (single-or-super-channel)?
-             +--:(single)
-             |  +--rw flexi-n?              flexi-n
-             |  +--rw flexi-m?              flexi-m
-             o--:(super)
-             |  o--rw subcarrier-flexi-n* [flexi-n]
-             |     +--rw flexi-n    flexi-n
-             |     +--rw flexi-m?   flexi-m
-             +--:(multi)
-                +--rw frequency-slots
-                   +--rw frequency-slot* [flexi-n]
-                      +--rw flexi-n    flexi-n
-                      +--rw flexi-m?   flexi-m
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:te-node-attributes/tet:connectivity-matrices
-               /tet:connectivity-matrix/tet:optimizations/tet:algorithm
-               /tet:metric/tet:optimization-metric
-               /tet:explicit-route-include-objects
-               /tet:route-object-include-object/tet:type/tet:label
-               /tet:label-hop/tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--rw (single-or-super-channel)?
-             +--:(single)
-             |  +--rw flexi-n?              flexi-n
-             |  +--rw flexi-m?              flexi-m
-             o--:(super)
-             |  o--rw subcarrier-flexi-n* [flexi-n]
-             |     +--rw flexi-n    flexi-n
-             |     +--rw flexi-m?   flexi-m
-             +--:(multi)
-                +--rw frequency-slots
-                   +--rw frequency-slot* [flexi-n]
-                      +--rw flexi-n    flexi-n
-                      +--rw flexi-m?   flexi-m
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:te-node-attributes/tet:connectivity-matrices
-               /tet:connectivity-matrix/tet:path-properties
-               /tet:path-route-objects/tet:path-route-object/tet:type
-               /tet:label/tet:label-hop/tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--ro (single-or-super-channel)?
-             +--:(single)
-             |  +--ro flexi-n?              flexi-n
-             |  +--ro flexi-m?              flexi-m
-             o--:(super)
-             |  o--ro subcarrier-flexi-n* [flexi-n]
-             |     +--ro flexi-n    flexi-n
-             |     +--ro flexi-m?   flexi-m
-             +--:(multi)
-                +--ro frequency-slots
-                   +--ro frequency-slot* [flexi-n]
-                      +--ro flexi-n    flexi-n
-                      +--ro flexi-m?   flexi-m
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:information-source-entry/tet:connectivity-matrices
-               /tet:label-restrictions/tet:label-restriction
-               /tet:label-start/tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--ro flexi-n?   flexi-n
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:information-source-entry/tet:connectivity-matrices
-               /tet:label-restrictions/tet:label-restriction
-               /tet:label-end/tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--ro flexi-n?   flexi-n
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:information-source-entry/tet:connectivity-matrices
-               /tet:label-restrictions/tet:label-restriction
-               /tet:label-step/tet:technology:
-       +--:(flexi-grid)
-          o--ro flexi-grid-channel-spacing?   identityref
-          +--ro flexi-ncfg?                   identityref
-          +--ro flexi-n-step?                 uint8
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:information-source-entry/tet:connectivity-matrices
-               /tet:underlay/tet:primary-path/tet:path-element/tet:type
-               /tet:label/tet:label-hop/tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--ro (single-or-super-channel)?
-             +--:(single)
-             |  +--ro flexi-n?              flexi-n
-             |  +--ro flexi-m?              flexi-m
-             o--:(super)
-             |  o--ro subcarrier-flexi-n* [flexi-n]
-             |     +--ro flexi-n    flexi-n
-             |     +--ro flexi-m?   flexi-m
-             +--:(multi)
-                +--ro frequency-slots
-                   +--ro frequency-slot* [flexi-n]
-                      +--ro flexi-n    flexi-n
-                      +--ro flexi-m?   flexi-m
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:information-source-entry/tet:connectivity-matrices
-               /tet:underlay/tet:backup-path/tet:path-element/tet:type
-               /tet:label/tet:label-hop/tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--ro (single-or-super-channel)?
-             +--:(single)
-             |  +--ro flexi-n?              flexi-n
-             |  +--ro flexi-m?              flexi-m
-             o--:(super)
-             |  o--ro subcarrier-flexi-n* [flexi-n]
-             |     +--ro flexi-n    flexi-n
-             |     +--ro flexi-m?   flexi-m
-             +--:(multi)
-                +--ro frequency-slots
-                   +--ro frequency-slot* [flexi-n]
-                      +--ro flexi-n    flexi-n
-                      +--ro flexi-m?   flexi-m
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:information-source-entry/tet:connectivity-matrices
-               /tet:optimizations/tet:algorithm/tet:metric
-               /tet:optimization-metric
-               /tet:explicit-route-exclude-objects
-               /tet:route-object-exclude-object/tet:type/tet:label
-               /tet:label-hop/tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--ro (single-or-super-channel)?
-             +--:(single)
-             |  +--ro flexi-n?              flexi-n
-             |  +--ro flexi-m?              flexi-m
-             o--:(super)
-             |  o--ro subcarrier-flexi-n* [flexi-n]
-             |     +--ro flexi-n    flexi-n
-             |     +--ro flexi-m?   flexi-m
-             +--:(multi)
-                +--ro frequency-slots
-                   +--ro frequency-slot* [flexi-n]
-                      +--ro flexi-n    flexi-n
-                      +--ro flexi-m?   flexi-m
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:information-source-entry/tet:connectivity-matrices
-               /tet:optimizations/tet:algorithm/tet:metric
-               /tet:optimization-metric
-               /tet:explicit-route-include-objects
-               /tet:route-object-include-object/tet:type/tet:label
-               /tet:label-hop/tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--ro (single-or-super-channel)?
-             +--:(single)
-             |  +--ro flexi-n?              flexi-n
-             |  +--ro flexi-m?              flexi-m
-             o--:(super)
-             |  o--ro subcarrier-flexi-n* [flexi-n]
-             |     +--ro flexi-n    flexi-n
-             |     +--ro flexi-m?   flexi-m
-             +--:(multi)
-                +--ro frequency-slots
-                   +--ro frequency-slot* [flexi-n]
-                      +--ro flexi-n    flexi-n
-                      +--ro flexi-m?   flexi-m
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:information-source-entry/tet:connectivity-matrices
-               /tet:path-properties/tet:path-route-objects
-               /tet:path-route-object/tet:type/tet:label/tet:label-hop
-               /tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--ro (single-or-super-channel)?
-             +--:(single)
-             |  +--ro flexi-n?              flexi-n
-             |  +--ro flexi-m?              flexi-m
-             o--:(super)
-             |  o--ro subcarrier-flexi-n* [flexi-n]
-             |     +--ro flexi-n    flexi-n
-             |     +--ro flexi-m?   flexi-m
-             +--:(multi)
-                +--ro frequency-slots
-                   +--ro frequency-slot* [flexi-n]
-                      +--ro flexi-n    flexi-n
-                      +--ro flexi-m?   flexi-m
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:information-source-entry/tet:connectivity-matrices
-               /tet:connectivity-matrix/tet:from/tet:label-restrictions
-               /tet:label-restriction/tet:label-start/tet:te-label
-               /tet:technology:
-       +--:(flexi-grid)
-          +--ro flexi-n?   flexi-n
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:information-source-entry/tet:connectivity-matrices
-               /tet:connectivity-matrix/tet:from/tet:label-restrictions
-               /tet:label-restriction/tet:label-end/tet:te-label
-               /tet:technology:
-       +--:(flexi-grid)
-          +--ro flexi-n?   flexi-n
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:information-source-entry/tet:connectivity-matrices
-               /tet:connectivity-matrix/tet:from/tet:label-restrictions
-               /tet:label-restriction/tet:label-step/tet:technology:
-       +--:(flexi-grid)
-          o--ro flexi-grid-channel-spacing?   identityref
-          +--ro flexi-ncfg?                   identityref
-          +--ro flexi-n-step?                 uint8
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:information-source-entry/tet:connectivity-matrices
-               /tet:connectivity-matrix/tet:to/tet:label-restrictions
-               /tet:label-restriction/tet:label-start/tet:te-label
-               /tet:technology:
-       +--:(flexi-grid)
-          +--ro flexi-n?   flexi-n
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:information-source-entry/tet:connectivity-matrices
-               /tet:connectivity-matrix/tet:to/tet:label-restrictions
-               /tet:label-restriction/tet:label-end/tet:te-label
-               /tet:technology:
-       +--:(flexi-grid)
-          +--ro flexi-n?   flexi-n
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:information-source-entry/tet:connectivity-matrices
-               /tet:connectivity-matrix/tet:to/tet:label-restrictions
-               /tet:label-restriction/tet:label-step/tet:technology:
-       +--:(flexi-grid)
-          o--ro flexi-grid-channel-spacing?   identityref
-          +--ro flexi-ncfg?                   identityref
-          +--ro flexi-n-step?                 uint8
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:information-source-entry/tet:connectivity-matrices
-               /tet:connectivity-matrix/tet:underlay/tet:primary-path
-               /tet:path-element/tet:type/tet:label/tet:label-hop
-               /tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--ro (single-or-super-channel)?
-             +--:(single)
-             |  +--ro flexi-n?              flexi-n
-             |  +--ro flexi-m?              flexi-m
-             o--:(super)
-             |  o--ro subcarrier-flexi-n* [flexi-n]
-             |     +--ro flexi-n    flexi-n
-             |     +--ro flexi-m?   flexi-m
-             +--:(multi)
-                +--ro frequency-slots
-                   +--ro frequency-slot* [flexi-n]
-                      +--ro flexi-n    flexi-n
-                      +--ro flexi-m?   flexi-m
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:information-source-entry/tet:connectivity-matrices
-               /tet:connectivity-matrix/tet:underlay/tet:backup-path
-               /tet:path-element/tet:type/tet:label/tet:label-hop
-               /tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--ro (single-or-super-channel)?
-             +--:(single)
-             |  +--ro flexi-n?              flexi-n
-             |  +--ro flexi-m?              flexi-m
-             o--:(super)
-             |  o--ro subcarrier-flexi-n* [flexi-n]
-             |     +--ro flexi-n    flexi-n
-             |     +--ro flexi-m?   flexi-m
-             +--:(multi)
-                +--ro frequency-slots
-                   +--ro frequency-slot* [flexi-n]
-                      +--ro flexi-n    flexi-n
-                      +--ro flexi-m?   flexi-m
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:information-source-entry/tet:connectivity-matrices
-               /tet:connectivity-matrix/tet:optimizations/tet:algorithm
-               /tet:metric/tet:optimization-metric
-               /tet:explicit-route-exclude-objects
-               /tet:route-object-exclude-object/tet:type/tet:label
-               /tet:label-hop/tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--ro (single-or-super-channel)?
-             +--:(single)
-             |  +--ro flexi-n?              flexi-n
-             |  +--ro flexi-m?              flexi-m
-             o--:(super)
-             |  o--ro subcarrier-flexi-n* [flexi-n]
-             |     +--ro flexi-n    flexi-n
-             |     +--ro flexi-m?   flexi-m
-             +--:(multi)
-                +--ro frequency-slots
-                   +--ro frequency-slot* [flexi-n]
-                      +--ro flexi-n    flexi-n
-                      +--ro flexi-m?   flexi-m
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:information-source-entry/tet:connectivity-matrices
-               /tet:connectivity-matrix/tet:optimizations/tet:algorithm
-               /tet:metric/tet:optimization-metric
-               /tet:explicit-route-include-objects
-               /tet:route-object-include-object/tet:type/tet:label
-               /tet:label-hop/tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--ro (single-or-super-channel)?
-             +--:(single)
-             |  +--ro flexi-n?              flexi-n
-             |  +--ro flexi-m?              flexi-m
-             o--:(super)
-             |  o--ro subcarrier-flexi-n* [flexi-n]
-             |     +--ro flexi-n    flexi-n
-             |     +--ro flexi-m?   flexi-m
-             +--:(multi)
-                +--ro frequency-slots
-                   +--ro frequency-slot* [flexi-n]
-                      +--ro flexi-n    flexi-n
-                      +--ro flexi-m?   flexi-m
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:information-source-entry/tet:connectivity-matrices
-               /tet:connectivity-matrix/tet:path-properties
-               /tet:path-route-objects/tet:path-route-object/tet:type
-               /tet:label/tet:label-hop/tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--ro (single-or-super-channel)?
-             +--:(single)
-             |  +--ro flexi-n?              flexi-n
-             |  +--ro flexi-m?              flexi-m
-             o--:(super)
-             |  o--ro subcarrier-flexi-n* [flexi-n]
-             |     +--ro flexi-n    flexi-n
-             |     +--ro flexi-m?   flexi-m
-             +--:(multi)
-                +--ro frequency-slots
-                   +--ro frequency-slot* [flexi-n]
-                      +--ro flexi-n    flexi-n
-                      +--ro flexi-m?   flexi-m
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:tunnel-termination-point
-               /tet:local-link-connectivities/tet:label-restrictions
-               /tet:label-restriction/tet:label-start/tet:te-label
-               /tet:technology:
-       +--:(flexi-grid)
-          +--rw flexi-n?   flexi-n
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:tunnel-termination-point
-               /tet:local-link-connectivities/tet:label-restrictions
-               /tet:label-restriction/tet:label-end/tet:te-label
-               /tet:technology:
-       +--:(flexi-grid)
-          +--rw flexi-n?   flexi-n
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:tunnel-termination-point
-               /tet:local-link-connectivities/tet:label-restrictions
-               /tet:label-restriction/tet:label-step/tet:technology:
-       +--:(flexi-grid)
-          o--rw flexi-grid-channel-spacing?   identityref
-          +--rw flexi-ncfg?                   identityref
-          +--rw flexi-n-step?                 uint8
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:tunnel-termination-point
-               /tet:local-link-connectivities/tet:underlay
-               /tet:primary-path/tet:path-element/tet:type/tet:label
-               /tet:label-hop/tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--rw (single-or-super-channel)?
-             +--:(single)
-             |  +--rw flexi-n?              flexi-n
-             |  +--rw flexi-m?              flexi-m
-             o--:(super)
-             |  o--rw subcarrier-flexi-n* [flexi-n]
-             |     +--rw flexi-n    flexi-n
-             |     +--rw flexi-m?   flexi-m
-             +--:(multi)
-                +--rw frequency-slots
-                   +--rw frequency-slot* [flexi-n]
-                      +--rw flexi-n    flexi-n
-                      +--rw flexi-m?   flexi-m
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:tunnel-termination-point
-               /tet:local-link-connectivities/tet:underlay
-               /tet:backup-path/tet:path-element/tet:type/tet:label
-               /tet:label-hop/tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--rw (single-or-super-channel)?
-             +--:(single)
-             |  +--rw flexi-n?              flexi-n
-             |  +--rw flexi-m?              flexi-m
-             o--:(super)
-             |  o--rw subcarrier-flexi-n* [flexi-n]
-             |     +--rw flexi-n    flexi-n
-             |     +--rw flexi-m?   flexi-m
-             +--:(multi)
-                +--rw frequency-slots
-                   +--rw frequency-slot* [flexi-n]
-                      +--rw flexi-n    flexi-n
-                      +--rw flexi-m?   flexi-m
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:tunnel-termination-point
-               /tet:local-link-connectivities/tet:optimizations
-               /tet:algorithm/tet:metric/tet:optimization-metric
-               /tet:explicit-route-exclude-objects
-               /tet:route-object-exclude-object/tet:type/tet:label
-               /tet:label-hop/tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--rw (single-or-super-channel)?
-             +--:(single)
-             |  +--rw flexi-n?              flexi-n
-             |  +--rw flexi-m?              flexi-m
-             o--:(super)
-             |  o--rw subcarrier-flexi-n* [flexi-n]
-             |     +--rw flexi-n    flexi-n
-             |     +--rw flexi-m?   flexi-m
-             +--:(multi)
-                +--rw frequency-slots
-                   +--rw frequency-slot* [flexi-n]
-                      +--rw flexi-n    flexi-n
-                      +--rw flexi-m?   flexi-m
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:tunnel-termination-point
-               /tet:local-link-connectivities/tet:optimizations
-               /tet:algorithm/tet:metric/tet:optimization-metric
-               /tet:explicit-route-include-objects
-               /tet:route-object-include-object/tet:type/tet:label
-               /tet:label-hop/tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--rw (single-or-super-channel)?
-             +--:(single)
-             |  +--rw flexi-n?              flexi-n
-             |  +--rw flexi-m?              flexi-m
-             o--:(super)
-             |  o--rw subcarrier-flexi-n* [flexi-n]
-             |     +--rw flexi-n    flexi-n
-             |     +--rw flexi-m?   flexi-m
-             +--:(multi)
-                +--rw frequency-slots
-                   +--rw frequency-slot* [flexi-n]
-                      +--rw flexi-n    flexi-n
-                      +--rw flexi-m?   flexi-m
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:tunnel-termination-point
-               /tet:local-link-connectivities/tet:path-properties
-               /tet:path-route-objects/tet:path-route-object/tet:type
-               /tet:label/tet:label-hop/tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--ro (single-or-super-channel)?
-             +--:(single)
-             |  +--ro flexi-n?              flexi-n
-             |  +--ro flexi-m?              flexi-m
-             o--:(super)
-             |  o--ro subcarrier-flexi-n* [flexi-n]
-             |     +--ro flexi-n    flexi-n
-             |     +--ro flexi-m?   flexi-m
-             +--:(multi)
-                +--ro frequency-slots
-                   +--ro frequency-slot* [flexi-n]
-                      +--ro flexi-n    flexi-n
-                      +--ro flexi-m?   flexi-m
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:tunnel-termination-point
-               /tet:local-link-connectivities
-               /tet:local-link-connectivity/tet:label-restrictions
-               /tet:label-restriction/tet:label-start/tet:te-label
-               /tet:technology:
-       +--:(flexi-grid)
-          +--rw flexi-n?   flexi-n
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:tunnel-termination-point
-               /tet:local-link-connectivities
-               /tet:local-link-connectivity/tet:label-restrictions
-               /tet:label-restriction/tet:label-end/tet:te-label
-               /tet:technology:
-       +--:(flexi-grid)
-          +--rw flexi-n?   flexi-n
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:tunnel-termination-point
-               /tet:local-link-connectivities
-               /tet:local-link-connectivity/tet:label-restrictions
-               /tet:label-restriction/tet:label-step/tet:technology:
-       +--:(flexi-grid)
-          o--rw flexi-grid-channel-spacing?   identityref
-          +--rw flexi-ncfg?                   identityref
-          +--rw flexi-n-step?                 uint8
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:tunnel-termination-point
-               /tet:local-link-connectivities
-               /tet:local-link-connectivity/tet:underlay
-               /tet:primary-path/tet:path-element/tet:type/tet:label
-               /tet:label-hop/tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--rw (single-or-super-channel)?
-             +--:(single)
-             |  +--rw flexi-n?              flexi-n
-             |  +--rw flexi-m?              flexi-m
-             o--:(super)
-             |  o--rw subcarrier-flexi-n* [flexi-n]
-             |     +--rw flexi-n    flexi-n
-             |     +--rw flexi-m?   flexi-m
-             +--:(multi)
-                +--rw frequency-slots
-                   +--rw frequency-slot* [flexi-n]
-                      +--rw flexi-n    flexi-n
-                      +--rw flexi-m?   flexi-m
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:tunnel-termination-point
-               /tet:local-link-connectivities
-               /tet:local-link-connectivity/tet:underlay/tet:backup-path
-               /tet:path-element/tet:type/tet:label/tet:label-hop
-               /tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--rw (single-or-super-channel)?
-             +--:(single)
-             |  +--rw flexi-n?              flexi-n
-             |  +--rw flexi-m?              flexi-m
-             o--:(super)
-             |  o--rw subcarrier-flexi-n* [flexi-n]
-             |     +--rw flexi-n    flexi-n
-             |     +--rw flexi-m?   flexi-m
-             +--:(multi)
-                +--rw frequency-slots
-                   +--rw frequency-slot* [flexi-n]
-                      +--rw flexi-n    flexi-n
-                      +--rw flexi-m?   flexi-m
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:tunnel-termination-point
-               /tet:local-link-connectivities
-               /tet:local-link-connectivity/tet:optimizations
-               /tet:algorithm/tet:metric/tet:optimization-metric
-               /tet:explicit-route-exclude-objects
-               /tet:route-object-exclude-object/tet:type/tet:label
-               /tet:label-hop/tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--rw (single-or-super-channel)?
-             +--:(single)
-             |  +--rw flexi-n?              flexi-n
-             |  +--rw flexi-m?              flexi-m
-             o--:(super)
-             |  o--rw subcarrier-flexi-n* [flexi-n]
-             |     +--rw flexi-n    flexi-n
-             |     +--rw flexi-m?   flexi-m
-             +--:(multi)
-                +--rw frequency-slots
-                   +--rw frequency-slot* [flexi-n]
-                      +--rw flexi-n    flexi-n
-                      +--rw flexi-m?   flexi-m
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:tunnel-termination-point
-               /tet:local-link-connectivities
-               /tet:local-link-connectivity/tet:optimizations
-               /tet:algorithm/tet:metric/tet:optimization-metric
-               /tet:explicit-route-include-objects
-               /tet:route-object-include-object/tet:type/tet:label
-               /tet:label-hop/tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--rw (single-or-super-channel)?
-             +--:(single)
-             |  +--rw flexi-n?              flexi-n
-             |  +--rw flexi-m?              flexi-m
-             o--:(super)
-             |  o--rw subcarrier-flexi-n* [flexi-n]
-             |     +--rw flexi-n    flexi-n
-             |     +--rw flexi-m?   flexi-m
-             +--:(multi)
-                +--rw frequency-slots
-                   +--rw frequency-slot* [flexi-n]
-                      +--rw flexi-n    flexi-n
-                      +--rw flexi-m?   flexi-m
-     augment /nw:networks/nw:network/nw:node/tet:te
-               /tet:tunnel-termination-point
-               /tet:local-link-connectivities
-               /tet:local-link-connectivity/tet:path-properties
-               /tet:path-route-objects/tet:path-route-object/tet:type
-               /tet:label/tet:label-hop/tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--ro (single-or-super-channel)?
-             +--:(single)
-             |  +--ro flexi-n?              flexi-n
-             |  +--ro flexi-m?              flexi-m
-             o--:(super)
-             |  o--ro subcarrier-flexi-n* [flexi-n]
-             |     +--ro flexi-n    flexi-n
-             |     +--ro flexi-m?   flexi-m
-             +--:(multi)
-                +--ro frequency-slots
-                   +--ro frequency-slot* [flexi-n]
-                      +--ro flexi-n    flexi-n
-                      +--ro flexi-m?   flexi-m
-     augment /nw:networks/nw:network/nt:link/tet:te
-               /tet:te-link-attributes/tet:underlay/tet:primary-path
-               /tet:path-element/tet:type/tet:label/tet:label-hop
-               /tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--rw (single-or-super-channel)?
-             +--:(single)
-             |  +--rw flexi-n?              flexi-n
-             |  +--rw flexi-m?              flexi-m
-             o--:(super)
-             |  o--rw subcarrier-flexi-n* [flexi-n]
-             |     +--rw flexi-n    flexi-n
-             |     +--rw flexi-m?   flexi-m
-             +--:(multi)
-                +--rw frequency-slots
-                   +--rw frequency-slot* [flexi-n]
-                      +--rw flexi-n    flexi-n
-                      +--rw flexi-m?   flexi-m
-     augment /nw:networks/nw:network/nt:link/tet:te
-               /tet:te-link-attributes/tet:underlay/tet:backup-path
-               /tet:path-element/tet:type/tet:label/tet:label-hop
-               /tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--rw (single-or-super-channel)?
-             +--:(single)
-             |  +--rw flexi-n?              flexi-n
-             |  +--rw flexi-m?              flexi-m
-             o--:(super)
-             |  o--rw subcarrier-flexi-n* [flexi-n]
-             |     +--rw flexi-n    flexi-n
-             |     +--rw flexi-m?   flexi-m
-             +--:(multi)
-                +--rw frequency-slots
-                   +--rw frequency-slot* [flexi-n]
-                      +--rw flexi-n    flexi-n
-                      +--rw flexi-m?   flexi-m
-     augment /nw:networks/nw:network/nt:link/tet:te
-               /tet:te-link-attributes/tet:label-restrictions
-               /tet:label-restriction/tet:label-start/tet:te-label
-               /tet:technology:
-       +--:(flexi-grid)
-          +--rw flexi-n?   flexi-n
-     augment /nw:networks/nw:network/nt:link/tet:te
-               /tet:te-link-attributes/tet:label-restrictions
-               /tet:label-restriction/tet:label-end/tet:te-label
-               /tet:technology:
-       +--:(flexi-grid)
-          +--rw flexi-n?   flexi-n
-     augment /nw:networks/nw:network/nt:link/tet:te
-               /tet:te-link-attributes/tet:label-restrictions
-               /tet:label-restriction/tet:label-step/tet:technology:
-       +--:(flexi-grid)
-          o--rw flexi-grid-channel-spacing?   identityref
-          +--rw flexi-ncfg?                   identityref
-          +--rw flexi-n-step?                 uint8
-     augment /nw:networks/nw:network/nt:link/tet:te
-               /tet:information-source-entry/tet:label-restrictions
-               /tet:label-restriction/tet:label-start/tet:te-label
-               /tet:technology:
-       +--:(flexi-grid)
-          +--ro flexi-n?   flexi-n
-     augment /nw:networks/nw:network/nt:link/tet:te
-               /tet:information-source-entry/tet:label-restrictions
-               /tet:label-restriction/tet:label-end/tet:te-label
-               /tet:technology:
-       +--:(flexi-grid)
-          +--ro flexi-n?   flexi-n
-     augment /nw:networks/nw:network/nt:link/tet:te
-               /tet:information-source-entry/tet:label-restrictions
-               /tet:label-restriction/tet:label-step/tet:technology:
-       +--:(flexi-grid)
-          o--ro flexi-grid-channel-spacing?   identityref
-          +--ro flexi-ncfg?                   identityref
-          +--ro flexi-n-step?                 uint8
-     augment /nw:networks/tet:te/tet:templates/tet:link-template
-               /tet:te-link-attributes/tet:underlay/tet:primary-path
-               /tet:path-element/tet:type/tet:label/tet:label-hop
-               /tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--rw (single-or-super-channel)?
-             +--:(single)
-             |  +--rw flexi-n?              flexi-n
-             |  +--rw flexi-m?              flexi-m
-             o--:(super)
-             |  o--rw subcarrier-flexi-n* [flexi-n]
-             |     +--rw flexi-n    flexi-n
-             |     +--rw flexi-m?   flexi-m
-             +--:(multi)
-                +--rw frequency-slots
-                   +--rw frequency-slot* [flexi-n]
-                      +--rw flexi-n    flexi-n
-                      +--rw flexi-m?   flexi-m
-     augment /nw:networks/tet:te/tet:templates/tet:link-template
-               /tet:te-link-attributes/tet:underlay/tet:backup-path
-               /tet:path-element/tet:type/tet:label/tet:label-hop
-               /tet:te-label/tet:technology:
-       +--:(flexi-grid)
-          +--rw (single-or-super-channel)?
-             +--:(single)
-             |  +--rw flexi-n?              flexi-n
-             |  +--rw flexi-m?              flexi-m
-             o--:(super)
-             |  o--rw subcarrier-flexi-n* [flexi-n]
-             |     +--rw flexi-n    flexi-n
-             |     +--rw flexi-m?   flexi-m
-             +--:(multi)
-                +--rw frequency-slots
-                   +--rw frequency-slot* [flexi-n]
-                      +--rw flexi-n    flexi-n
-                      +--rw flexi-m?   flexi-m
-     augment /nw:networks/tet:te/tet:templates/tet:link-template
-               /tet:te-link-attributes/tet:label-restrictions
-               /tet:label-restriction/tet:label-start/tet:te-label
-               /tet:technology:
-       +--:(flexi-grid)
-          +--rw flexi-n?   flexi-n
-     augment /nw:networks/tet:te/tet:templates/tet:link-template
-               /tet:te-link-attributes/tet:label-restrictions
-               /tet:label-restriction/tet:label-end/tet:te-label
-               /tet:technology:
-       +--:(flexi-grid)
-          +--rw flexi-n?   flexi-n
-     augment /nw:networks/tet:te/tet:templates/tet:link-template
-               /tet:te-link-attributes/tet:label-restrictions
-               /tet:label-restriction/tet:label-step/tet:technology:
-       +--:(flexi-grid)
-          o--rw flexi-grid-channel-spacing?   identityref
-          +--rw flexi-ncfg?                   identityref
-          +--rw flexi-n-step?                 uint8
+   The ietf-flexi-grid-topology module imports modules defined in
+   [RFC8345], [RFC8795] and [I-D.ietf-ccamp-rfc9093-bis], and refers to
+   [RFC7698] and [RFC7699].
 
-                                  Figure 5
-
-7.  The YANG Code for Flexi-grid topology
-
-   <CODE BEGINS> file "ietf-flexi-grid-topology@2023-12-15.yang"
+   <CODE BEGINS> file "ietf-flexi-grid-topology@2026-11-30.yang"
    module ietf-flexi-grid-topology {
      yang-version 1.1;
      namespace "urn:ietf:params:xml:ns:yang:ietf-flexi-grid-topology";
@@ -3042,78 +2054,120 @@ Table of Contents
    }
    <CODE ENDS>
 
-                                  Figure 6
+7.  Security Considerations
 
-8.  Security Considerations
+   This section is modeled after the template described in Section 3.7.1
+   of [RFC9907].
 
-   The YANG module specified in this document defines a schema for data
-   that is designed to be accessed via network management protocols such
-   as NETCONF [RFC6241] or RESTCONF [RFC8040].  The lowest NETCONF layer
-   is the secure transport layer, and the mandatory-to-implement secure
-   transport is Secure Shell (SSH) [RFC6242].  The lowest RESTCONF layer
-   is HTTPS, and the mandatory-to-implement secure transport is
-   Transport Layer Security (TLS) [RFC8446].
+   The "ietf-flexi-grid-topology" YANG module defines a data model that
+   is designed to be accessed via YANG-based management protocols, such
+   as the Network Configuration Protocol (NETCONF) [RFC6241] and
+   RESTCONF [RFC8040].  These YANG-based management protocols (1) have
+   to use a secure transport layer (e.g., Secure Shell (SSH) [RFC4252],
+   TLS [RFC9846], and QUIC [RFC9000]) and (2) have to use mutual
+   authentication.
 
-   The NETCONF access control model [RFC8341] provides the means to
-   restrict access for particular NETCONF users to a preconfigured
-   subset of all available NETCONF protocol operations and content.  The
-   NETCONF Protocol SSH [RFC6242] describes a method for invoking and
-   running NETCONF within a SSH session as an SSH subsystem.  The
-   Network Configuration Access Control Model (NACM) [RFC8341] provides
-   the means to restrict access for particular NETCONF or RESTCONF users
-   to a preconfigured subset of all available NETCONF or RESTCONF
-   protocol operations and content.
-
-   A number of configuration data nodes defined in this document are
-   writable/deletable (i.e., "config true").  These data nodes may be
-   considered sensitive or vulnerable in some network environments.
+   The Network Configuration Access Control Model (NACM) [RFC8341]
+   provides the means to restrict access for particular NETCONF or
+   RESTCONF users to a preconfigured subset of all available NETCONF or
+   RESTCONF protocol operations and content.
 
    There are a number of data nodes defined in this YANG module that are
-   writable/creatable/deletable (i.e., config true, which is the
-   default).  These data nodes may be considered sensitive or vulnerable
-   in some network environments.  Write operations (e.g., edit-config)
-   to these data nodes without proper protection can have a negative
-   effect on network operations.  These are the subtrees and data nodes
-   and their sensitivity/vulnerability:
+   writable/creatable/deletable (i.e., "config true", which is the
+   default).  All writable data nodes are likely to be sensitive or
+   vulnerable in some network environments.  Write operations (e.g.,
+   edit-config) and delete operations to these data nodes without proper
+   protection or authentication can have a negative effect on network
+   operations.  The following subtrees and data nodes have particular
+   sensitivities/vulnerabilities:
 
-         /nw:networks/nw:network/nw:network-types/tet:te-topology
-         /nw:networks/nw:network/nt:link/tet:te/tet:te-link-attributes
-         /nw:networks/nw:network/nw:node/nt:termination-point/tet:te
-         /nw:networks/nw:network/nw:node/tet:te/tet:te-node-attributes
-         /te-connectivity-matrices/te-connectivity-matrix/tet:path-
-         constraints/tet:te-bandwidth/tet:technology
-         /nw:networks/nw:network/nw:node/tet:te
-         /tet:tunnel-termination-point/tet:local-link-connectivities
-         /tet:label-restrictions/tet:label-restriction
+   flexi-grid-topology:  This presence container is added to the network
+      types of a network and identifies the network as a flexi-grid
+      network.  The other data nodes that this module adds to a network
+      are valid only when it is present.  Creating it in a network that
+      is not a flexi-grid network misrepresents the technology of that
+      network to the clients of the topology; deleting it invalidates
+      the flexi-grid specific data of the network.
 
-9.  IANA Considerations
+   flexi-grid-node:  This presence container is added to the TE node
+      attributes and identifies a TE node as a flexi-grid node.  An
+      unauthorized change misrepresents the switching technology of the
+      node, which can lead to paths being computed through nodes that
+      cannot support them or to capable nodes being excluded.
 
-   IANA is requested to assigned a new URI from the "IETF XML Registry"
-   [RFC3688] as follows:
+   flexi-grid-label-range:  This container and its child nodes (grid-
+      type, priority, slot-width-granularity, min-slot-width-factor and
+      max-slot-width-factor) are added to the label restrictions of TE
+      links, TE link templates, connectivity matrices and TTP local link
+      connectivities.  They describe the frequency ranges and the slot
+      widths that are available for use.  Incorrect values can cause
+      path computation to fail, to exclude spectrum that is available,
+      or to select spectrum that is not available or not supported,
+      resulting in failures to set up services, inefficient use of the
+      spectrum, or interference with existing services.
 
-            URI: urn:ietf:params:xml:ns:yang:ietf-flexi-grid-topology
-            Registrant Contact: The IESG
-            XML: N/A; the requested URI is an XML namespace.
+   flexi-grid labels:  The data nodes of the "flexi-grid" case (flexi-n,
+      flexi-m, flexi-ncfg, flexi-n-step and the frequency-slots
+      container) are added to the label-start, label-end, label-step and
+      label-hop occurrences of the TE topology model.  They identify the
+      frequency slots that bound a label restriction and the frequency
+      slots that are used by the hops of underlay paths.  Incorrect
+      values have the same effects as those described for flexi-grid-
+      label-range and, for underlay paths, misrepresent the spectrum
+      that is in use.
 
-   IANA is requested to assign a new YANG module name in the "YANG
-   Module Names" registry [RFC6020] as follows:
+   Some of the readable data nodes in this YANG module may be considered
+   sensitive or vulnerable in some network environments.  It is thus
+   important to control read access (e.g., via get, get-config, or
+   notification) to these data nodes.  Specifically, the following
+   subtrees and data nodes have particular sensitivities/
+   vulnerabilities:
 
-         Name: ietf-flexi-grid-topology
-         Namespace: urn:ietf:params:xml:ns:yang:ietf-flexi-grid-topology
-         Prefix: flexgt
-         Reference: RFC XXXX
+   *  All the data nodes listed above, including where they appear as
+      read-only state data in the information-source-entry lists of TE
+      nodes and TE links.  They reveal which networks and nodes use
+      flexi-grid technology, the spectrum that each node and link
+      supports, and the spectrum that is available or in use.  This
+      information describes the capacity and the utilization of the
+      optical network of an operator; it may be commercially sensitive
+      and could be used to prepare an attack on the network.
 
-10.  References
+   This YANG module does not define any RPC or action operations.
 
-10.1.  Normative References
+   The data nodes defined in this module are added to the data models
+   defined in [RFC8345] and [RFC8795].  The security considerations of
+   those documents also apply.
+
+8.  IANA Considerations
+
+   IANA is requested to register the following URI in the "ns" registry
+   within the "IETF XML Registry" group [RFC3688]:
+
+      URI:  urn:ietf:params:xml:ns:yang:ietf-flexi-grid-topology
+      Registrant Contact:  The IESG
+      XML:  N/A; the requested URI is an XML namespace.
+
+   IANA is requested to register the following YANG module in the "YANG
+   Module Names" registry [RFC6020] within the "YANG Parameters"
+   registry group.
+
+      Name:  ietf-flexi-grid-topology
+      Maintained by IANA?  N
+      Namespace:  urn:ietf:params:xml:ns:yang:ietf-flexi-grid-topology
+      Prefix:  flexgt
+      Reference:  RFC XXXX
+
+9.  References
+
+9.1.  Normative References
 
    [I-D.ietf-ccamp-rfc9093-bis]
               Belotti, S., Busi, I., Beller, D., Le Rouzic, E., and A.
               Guo, "Common YANG Data Types for Layer 0 Optical
               Networks", Work in Progress, Internet-Draft, draft-ietf-
-              ccamp-rfc9093-bis-19, 3 November 2025,
+              ccamp-rfc9093-bis-20, 22 June 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-ccamp-
-              rfc9093-bis-19>.
+              rfc9093-bis-20>.
 
    [ITU-T_G.694.1]
               ITU-T Recommendation G.694.1, "Spectral grids for WDM
@@ -3124,6 +2178,11 @@ Table of Contents
               International Telecommunication Union, "Architecture of
               optical transport networks", ITU-T G.872 Amendment 1 ,
               January 2021.
+
+   [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
+              Requirement Levels", BCP 14, RFC 2119,
+              DOI 10.17487/RFC2119, March 1997,
+              <https://www.rfc-editor.org/rfc/rfc2119>.
 
    [RFC3688]  Mealling, M., "The IETF XML Registry", BCP 81, RFC 3688,
               DOI 10.17487/RFC3688, January 2004,
@@ -3139,10 +2198,6 @@ Table of Contents
               (NETCONF)", RFC 6241, DOI 10.17487/RFC6241, June 2011,
               <https://www.rfc-editor.org/rfc/rfc6241>.
 
-   [RFC6242]  Wasserman, M., "Using the NETCONF Protocol over Secure
-              Shell (SSH)", RFC 6242, DOI 10.17487/RFC6242, June 2011,
-              <https://www.rfc-editor.org/rfc/rfc6242>.
-
    [RFC7699]  Farrel, A., King, D., Li, Y., and F. Zhang, "Generalized
               Labels for the Flexi-Grid in Lambda Switch Capable (LSC)
               Label Switching Routers", RFC 7699, DOI 10.17487/RFC7699,
@@ -3152,9 +2207,9 @@ Table of Contents
               RFC 7950, DOI 10.17487/RFC7950, August 2016,
               <https://www.rfc-editor.org/rfc/rfc7950>.
 
-   [RFC8040]  Bierman, A., Bjorklund, M., and K. Watsen, "RESTCONF
-              Protocol", RFC 8040, DOI 10.17487/RFC8040, January 2017,
-              <https://www.rfc-editor.org/rfc/rfc8040>.
+   [RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC
+              2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
+              May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
 
    [RFC8341]  Bierman, A. and M. Bjorklund, "Network Configuration
               Access Control Model", STD 91, RFC 8341,
@@ -3171,39 +2226,33 @@ Table of Contents
               Network Topologies", RFC 8345, DOI 10.17487/RFC8345, March
               2018, <https://www.rfc-editor.org/rfc/rfc8345>.
 
-   [RFC8363]  Zhang, X., Zheng, H., Casellas, R., Gonzalez de Dios, O.,
-              and D. Ceccarelli, "GMPLS OSPF-TE Extensions in Support of
-              Flexi-Grid Dense Wavelength Division Multiplexing (DWDM)
-              Networks", RFC 8363, DOI 10.17487/RFC8363, May 2018,
-              <https://www.rfc-editor.org/rfc/rfc8363>.
-
-   [RFC8446]  Rescorla, E., "The Transport Layer Security (TLS) Protocol
-              Version 1.3", RFC 8446, DOI 10.17487/RFC8446, August 2018,
-              <https://www.rfc-editor.org/rfc/rfc8446>.
-
    [RFC8795]  Liu, X., Bryskin, I., Beeram, V., Saad, T., Shah, H., and
               O. Gonzalez de Dios, "YANG Data Model for Traffic
               Engineering (TE) Topologies", RFC 8795,
               DOI 10.17487/RFC8795, August 2020,
               <https://www.rfc-editor.org/rfc/rfc8795>.
 
-10.2.  Informative References
-
-   [I-D.ietf-ccamp-flexigrid-tunnel-yang]
-              de Madrid, U. A., Burrero, D. P., King, D., Lopez, V.,
-              Busi, I., Belotti, S., and G. Galimberti, "A YANG Data
-              Model for Flexi-Grid Tunnels", Work in Progress, Internet-
-              Draft, draft-ietf-ccamp-flexigrid-tunnel-yang-03, 10 July
-              2023, <https://datatracker.ietf.org/doc/html/draft-ietf-
-              ccamp-flexigrid-tunnel-yang-03>.
+9.2.  Informative References
 
    [I-D.ietf-ccamp-optical-impairment-topology-yang]
               Beller, D., Le Rouzic, E., Belotti, S., Galimberti, G.,
               and I. Busi, "A YANG Data Model for Optical Impairment-
               aware Topology", Work in Progress, Internet-Draft, draft-
-              ietf-ccamp-optical-impairment-topology-yang-20, 10 October
-              2025, <https://datatracker.ietf.org/doc/html/draft-ietf-
-              ccamp-optical-impairment-topology-yang-20>.
+              ietf-ccamp-optical-impairment-topology-yang-24, 22 June
+              2026, <https://datatracker.ietf.org/doc/html/draft-ietf-
+              ccamp-optical-impairment-topology-yang-24>.
+
+   [I-D.ietf-ccamp-wdm-tunnel-yang]
+              Guo, A., Belotti, S., Galimberti, G., de Madrid, U. A.,
+              and D. P. Burrero, "A YANG Data Model for WDM Tunnels",
+              Work in Progress, Internet-Draft, draft-ietf-ccamp-wdm-
+              tunnel-yang-09, 22 October 2026,
+              <https://datatracker.ietf.org/doc/html/draft-ietf-ccamp-
+              wdm-tunnel-yang-09>.
+
+   [RFC4252]  Ylonen, T. and C. Lonvick, Ed., "The Secure Shell (SSH)
+              Authentication Protocol", RFC 4252, DOI 10.17487/RFC4252,
+              January 2006, <https://www.rfc-editor.org/rfc/rfc4252>.
 
    [RFC7698]  Gonzalez de Dios, O., Ed., Casellas, R., Ed., Zhang, F.,
               Fu, X., Ceccarelli, D., and I. Hussain, "Framework and
@@ -3212,9 +2261,1062 @@ Table of Contents
               RFC 7698, DOI 10.17487/RFC7698, November 2015,
               <https://www.rfc-editor.org/rfc/rfc7698>.
 
+   [RFC8040]  Bierman, A., Bjorklund, M., and K. Watsen, "RESTCONF
+              Protocol", RFC 8040, DOI 10.17487/RFC8040, January 2017,
+              <https://www.rfc-editor.org/rfc/rfc8040>.
+
    [RFC8340]  Bjorklund, M. and L. Berger, Ed., "YANG Tree Diagrams",
               BCP 215, RFC 8340, DOI 10.17487/RFC8340, March 2018,
               <https://www.rfc-editor.org/rfc/rfc8340>.
+
+   [RFC8363]  Zhang, X., Zheng, H., Casellas, R., Gonzalez de Dios, O.,
+              and D. Ceccarelli, "GMPLS OSPF-TE Extensions in Support of
+              Flexi-Grid Dense Wavelength Division Multiplexing (DWDM)
+              Networks", RFC 8363, DOI 10.17487/RFC8363, May 2018,
+              <https://www.rfc-editor.org/rfc/rfc8363>.
+
+   [RFC9000]  Iyengar, J., Ed. and M. Thomson, Ed., "QUIC: A UDP-Based
+              Multiplexed and Secure Transport", RFC 9000,
+              DOI 10.17487/RFC9000, May 2021,
+              <https://www.rfc-editor.org/rfc/rfc9000>.
+
+   [RFC9846]  Rescorla, E., "The Transport Layer Security (TLS) Protocol
+              Version 1.3", RFC 9846, DOI 10.17487/RFC9846, July 2026,
+              <https://www.rfc-editor.org/rfc/rfc9846>.
+
+   [RFC9907]  Bierman, A., Boucadair, M., Ed., and Q. Wu, "Guidelines
+              for Authors and Reviewers of Documents Containing YANG
+              Data Models", BCP 216, RFC 9907, DOI 10.17487/RFC9907,
+              March 2026, <https://www.rfc-editor.org/rfc/rfc9907>.
+
+Appendix A.  Tree Diagram of the Flexi-Grid Topology Model
+
+   The complete tree diagram of the ietf-flexi-grid-topology module is
+   shown below.  The meaning of the symbols is defined in [RFC8340].
+
+   module: ietf-flexi-grid-topology
+
+     augment /nw:networks/nw:network/nw:network-types/tet:te-topology:
+       +--rw flexi-grid-topology!
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:te-node-attributes:
+       +--rw flexi-grid-node!
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:te-node-attributes/tet:connectivity-matrices
+               /tet:label-restrictions/tet:label-restriction:
+       +--rw flexi-grid-label-range!
+          +--rw grid-type?    identityref
+          +--rw priority?     uint8
+          +--rw flexi-grid
+             +--rw slot-width-granularity?   identityref
+             +--rw min-slot-width-factor?    uint16
+             +--rw max-slot-width-factor?    uint16
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:te-node-attributes/tet:connectivity-matrices
+               /tet:connectivity-matrix/tet:from/tet:label-restrictions
+               /tet:label-restriction:
+       +--rw flexi-grid-label-range!
+          +--rw grid-type?    identityref
+          +--rw priority?     uint8
+          +--rw flexi-grid
+             +--rw slot-width-granularity?   identityref
+             +--rw min-slot-width-factor?    uint16
+             +--rw max-slot-width-factor?    uint16
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:te-node-attributes/tet:connectivity-matrices
+               /tet:connectivity-matrix/tet:to/tet:label-restrictions
+               /tet:label-restriction:
+       +--rw flexi-grid-label-range!
+          +--rw grid-type?    identityref
+          +--rw priority?     uint8
+          +--rw flexi-grid
+             +--rw slot-width-granularity?   identityref
+             +--rw min-slot-width-factor?    uint16
+             +--rw max-slot-width-factor?    uint16
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:information-source-entry/tet:connectivity-matrices
+               /tet:label-restrictions/tet:label-restriction:
+       +--ro flexi-grid-label-range!
+          +--ro grid-type?    identityref
+          +--ro priority?     uint8
+          +--ro flexi-grid
+             +--ro slot-width-granularity?   identityref
+             +--ro min-slot-width-factor?    uint16
+             +--ro max-slot-width-factor?    uint16
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:information-source-entry/tet:connectivity-matrices
+               /tet:connectivity-matrix/tet:from/tet:label-restrictions
+               /tet:label-restriction:
+       +--ro flexi-grid-label-range!
+          +--ro grid-type?    identityref
+          +--ro priority?     uint8
+          +--ro flexi-grid
+             +--ro slot-width-granularity?   identityref
+             +--ro min-slot-width-factor?    uint16
+             +--ro max-slot-width-factor?    uint16
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:information-source-entry/tet:connectivity-matrices
+               /tet:connectivity-matrix/tet:to/tet:label-restrictions
+               /tet:label-restriction:
+       +--ro flexi-grid-label-range!
+          +--ro grid-type?    identityref
+          +--ro priority?     uint8
+          +--ro flexi-grid
+             +--ro slot-width-granularity?   identityref
+             +--ro min-slot-width-factor?    uint16
+             +--ro max-slot-width-factor?    uint16
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:tunnel-termination-point
+               /tet:local-link-connectivities/tet:label-restrictions
+               /tet:label-restriction:
+       +--rw flexi-grid-label-range!
+          +--rw grid-type?    identityref
+          +--rw priority?     uint8
+          +--rw flexi-grid
+             +--rw slot-width-granularity?   identityref
+             +--rw min-slot-width-factor?    uint16
+             +--rw max-slot-width-factor?    uint16
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:tunnel-termination-point
+               /tet:local-link-connectivities
+               /tet:local-link-connectivity/tet:label-restrictions
+               /tet:label-restriction:
+       +--rw flexi-grid-label-range!
+          +--rw grid-type?    identityref
+          +--rw priority?     uint8
+          +--rw flexi-grid
+             +--rw slot-width-granularity?   identityref
+             +--rw min-slot-width-factor?    uint16
+             +--rw max-slot-width-factor?    uint16
+     augment /nw:networks/nw:network/nt:link/tet:te
+               /tet:te-link-attributes/tet:label-restrictions
+               /tet:label-restriction:
+       +--rw flexi-grid-label-range!
+          +--rw grid-type?    identityref
+          +--rw priority?     uint8
+          +--rw flexi-grid
+             +--rw slot-width-granularity?   identityref
+             +--rw min-slot-width-factor?    uint16
+             +--rw max-slot-width-factor?    uint16
+     augment /nw:networks/nw:network/nt:link/tet:te
+               /tet:information-source-entry/tet:label-restrictions
+               /tet:label-restriction:
+       +--ro flexi-grid-label-range!
+          +--ro grid-type?    identityref
+          +--ro priority?     uint8
+          +--ro flexi-grid
+             +--ro slot-width-granularity?   identityref
+             +--ro min-slot-width-factor?    uint16
+             +--ro max-slot-width-factor?    uint16
+     augment /nw:networks/tet:te/tet:templates/tet:link-template
+               /tet:te-link-attributes/tet:label-restrictions
+               /tet:label-restriction:
+       +--rw flexi-grid-label-range!
+          +--rw grid-type?    identityref
+          +--rw priority?     uint8
+          +--rw flexi-grid
+             +--rw slot-width-granularity?   identityref
+             +--rw min-slot-width-factor?    uint16
+             +--rw max-slot-width-factor?    uint16
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:te-node-attributes/tet:connectivity-matrices
+               /tet:label-restrictions/tet:label-restriction
+               /tet:label-start/tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--rw flexi-n?   flexi-n
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:te-node-attributes/tet:connectivity-matrices
+               /tet:label-restrictions/tet:label-restriction
+               /tet:label-end/tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--rw flexi-n?   flexi-n
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:te-node-attributes/tet:connectivity-matrices
+               /tet:label-restrictions/tet:label-restriction
+               /tet:label-step/tet:technology:
+       +--:(flexi-grid)
+          o--rw flexi-grid-channel-spacing?   identityref
+          +--rw flexi-ncfg?                   identityref
+          +--rw flexi-n-step?                 uint8
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:te-node-attributes/tet:connectivity-matrices
+               /tet:underlay/tet:primary-path/tet:path-element/tet:type
+               /tet:label/tet:label-hop/tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--rw (single-or-super-channel)?
+             +--:(single)
+             |  +--rw flexi-n?              flexi-n
+             |  +--rw flexi-m?              flexi-m
+             o--:(super)
+             |  o--rw subcarrier-flexi-n* [flexi-n]
+             |     +--rw flexi-n    flexi-n
+             |     +--rw flexi-m?   flexi-m
+             +--:(multi)
+                +--rw frequency-slots
+                   +--rw frequency-slot* [flexi-n]
+                      +--rw flexi-n    flexi-n
+                      +--rw flexi-m?   flexi-m
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:te-node-attributes/tet:connectivity-matrices
+               /tet:underlay/tet:backup-path/tet:path-element/tet:type
+               /tet:label/tet:label-hop/tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--rw (single-or-super-channel)?
+             +--:(single)
+             |  +--rw flexi-n?              flexi-n
+             |  +--rw flexi-m?              flexi-m
+             o--:(super)
+             |  o--rw subcarrier-flexi-n* [flexi-n]
+             |     +--rw flexi-n    flexi-n
+             |     +--rw flexi-m?   flexi-m
+             +--:(multi)
+                +--rw frequency-slots
+                   +--rw frequency-slot* [flexi-n]
+                      +--rw flexi-n    flexi-n
+                      +--rw flexi-m?   flexi-m
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:te-node-attributes/tet:connectivity-matrices
+               /tet:optimizations/tet:algorithm/tet:metric
+               /tet:optimization-metric
+               /tet:explicit-route-exclude-objects
+               /tet:route-object-exclude-object/tet:type/tet:label
+               /tet:label-hop/tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--rw (single-or-super-channel)?
+             +--:(single)
+             |  +--rw flexi-n?              flexi-n
+             |  +--rw flexi-m?              flexi-m
+             o--:(super)
+             |  o--rw subcarrier-flexi-n* [flexi-n]
+             |     +--rw flexi-n    flexi-n
+             |     +--rw flexi-m?   flexi-m
+             +--:(multi)
+                +--rw frequency-slots
+                   +--rw frequency-slot* [flexi-n]
+                      +--rw flexi-n    flexi-n
+                      +--rw flexi-m?   flexi-m
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:te-node-attributes/tet:connectivity-matrices
+               /tet:optimizations/tet:algorithm/tet:metric
+               /tet:optimization-metric
+               /tet:explicit-route-include-objects
+               /tet:route-object-include-object/tet:type/tet:label
+               /tet:label-hop/tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--rw (single-or-super-channel)?
+             +--:(single)
+             |  +--rw flexi-n?              flexi-n
+             |  +--rw flexi-m?              flexi-m
+             o--:(super)
+             |  o--rw subcarrier-flexi-n* [flexi-n]
+             |     +--rw flexi-n    flexi-n
+             |     +--rw flexi-m?   flexi-m
+             +--:(multi)
+                +--rw frequency-slots
+                   +--rw frequency-slot* [flexi-n]
+                      +--rw flexi-n    flexi-n
+                      +--rw flexi-m?   flexi-m
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:te-node-attributes/tet:connectivity-matrices
+               /tet:path-properties/tet:path-route-objects
+               /tet:path-route-object/tet:type/tet:label/tet:label-hop
+               /tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--ro (single-or-super-channel)?
+             +--:(single)
+             |  +--ro flexi-n?              flexi-n
+             |  +--ro flexi-m?              flexi-m
+             o--:(super)
+             |  o--ro subcarrier-flexi-n* [flexi-n]
+             |     +--ro flexi-n    flexi-n
+             |     +--ro flexi-m?   flexi-m
+             +--:(multi)
+                +--ro frequency-slots
+                   +--ro frequency-slot* [flexi-n]
+                      +--ro flexi-n    flexi-n
+                      +--ro flexi-m?   flexi-m
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:te-node-attributes/tet:connectivity-matrices
+               /tet:connectivity-matrix/tet:from/tet:label-restrictions
+               /tet:label-restriction/tet:label-start/tet:te-label
+               /tet:technology:
+       +--:(flexi-grid)
+          +--rw flexi-n?   flexi-n
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:te-node-attributes/tet:connectivity-matrices
+               /tet:connectivity-matrix/tet:from/tet:label-restrictions
+               /tet:label-restriction/tet:label-end/tet:te-label
+               /tet:technology:
+       +--:(flexi-grid)
+          +--rw flexi-n?   flexi-n
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:te-node-attributes/tet:connectivity-matrices
+               /tet:connectivity-matrix/tet:from/tet:label-restrictions
+               /tet:label-restriction/tet:label-step/tet:technology:
+       +--:(flexi-grid)
+          o--rw flexi-grid-channel-spacing?   identityref
+          +--rw flexi-ncfg?                   identityref
+          +--rw flexi-n-step?                 uint8
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:te-node-attributes/tet:connectivity-matrices
+               /tet:connectivity-matrix/tet:to/tet:label-restrictions
+               /tet:label-restriction/tet:label-start/tet:te-label
+               /tet:technology:
+       +--:(flexi-grid)
+          +--rw flexi-n?   flexi-n
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:te-node-attributes/tet:connectivity-matrices
+               /tet:connectivity-matrix/tet:to/tet:label-restrictions
+               /tet:label-restriction/tet:label-end/tet:te-label
+               /tet:technology:
+       +--:(flexi-grid)
+          +--rw flexi-n?   flexi-n
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:te-node-attributes/tet:connectivity-matrices
+               /tet:connectivity-matrix/tet:to/tet:label-restrictions
+               /tet:label-restriction/tet:label-step/tet:technology:
+       +--:(flexi-grid)
+          o--rw flexi-grid-channel-spacing?   identityref
+          +--rw flexi-ncfg?                   identityref
+          +--rw flexi-n-step?                 uint8
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:te-node-attributes/tet:connectivity-matrices
+               /tet:connectivity-matrix/tet:underlay/tet:primary-path
+               /tet:path-element/tet:type/tet:label/tet:label-hop
+               /tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--rw (single-or-super-channel)?
+             +--:(single)
+             |  +--rw flexi-n?              flexi-n
+             |  +--rw flexi-m?              flexi-m
+             o--:(super)
+             |  o--rw subcarrier-flexi-n* [flexi-n]
+             |     +--rw flexi-n    flexi-n
+             |     +--rw flexi-m?   flexi-m
+             +--:(multi)
+                +--rw frequency-slots
+                   +--rw frequency-slot* [flexi-n]
+                      +--rw flexi-n    flexi-n
+                      +--rw flexi-m?   flexi-m
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:te-node-attributes/tet:connectivity-matrices
+               /tet:connectivity-matrix/tet:underlay/tet:backup-path
+               /tet:path-element/tet:type/tet:label/tet:label-hop
+               /tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--rw (single-or-super-channel)?
+             +--:(single)
+             |  +--rw flexi-n?              flexi-n
+             |  +--rw flexi-m?              flexi-m
+             o--:(super)
+             |  o--rw subcarrier-flexi-n* [flexi-n]
+             |     +--rw flexi-n    flexi-n
+             |     +--rw flexi-m?   flexi-m
+             +--:(multi)
+                +--rw frequency-slots
+                   +--rw frequency-slot* [flexi-n]
+                      +--rw flexi-n    flexi-n
+                      +--rw flexi-m?   flexi-m
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:te-node-attributes/tet:connectivity-matrices
+               /tet:connectivity-matrix/tet:optimizations/tet:algorithm
+               /tet:metric/tet:optimization-metric
+               /tet:explicit-route-exclude-objects
+               /tet:route-object-exclude-object/tet:type/tet:label
+               /tet:label-hop/tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--rw (single-or-super-channel)?
+             +--:(single)
+             |  +--rw flexi-n?              flexi-n
+             |  +--rw flexi-m?              flexi-m
+             o--:(super)
+             |  o--rw subcarrier-flexi-n* [flexi-n]
+             |     +--rw flexi-n    flexi-n
+             |     +--rw flexi-m?   flexi-m
+             +--:(multi)
+                +--rw frequency-slots
+                   +--rw frequency-slot* [flexi-n]
+                      +--rw flexi-n    flexi-n
+                      +--rw flexi-m?   flexi-m
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:te-node-attributes/tet:connectivity-matrices
+               /tet:connectivity-matrix/tet:optimizations/tet:algorithm
+               /tet:metric/tet:optimization-metric
+               /tet:explicit-route-include-objects
+               /tet:route-object-include-object/tet:type/tet:label
+               /tet:label-hop/tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--rw (single-or-super-channel)?
+             +--:(single)
+             |  +--rw flexi-n?              flexi-n
+             |  +--rw flexi-m?              flexi-m
+             o--:(super)
+             |  o--rw subcarrier-flexi-n* [flexi-n]
+             |     +--rw flexi-n    flexi-n
+             |     +--rw flexi-m?   flexi-m
+             +--:(multi)
+                +--rw frequency-slots
+                   +--rw frequency-slot* [flexi-n]
+                      +--rw flexi-n    flexi-n
+                      +--rw flexi-m?   flexi-m
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:te-node-attributes/tet:connectivity-matrices
+               /tet:connectivity-matrix/tet:path-properties
+               /tet:path-route-objects/tet:path-route-object/tet:type
+               /tet:label/tet:label-hop/tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--ro (single-or-super-channel)?
+             +--:(single)
+             |  +--ro flexi-n?              flexi-n
+             |  +--ro flexi-m?              flexi-m
+             o--:(super)
+             |  o--ro subcarrier-flexi-n* [flexi-n]
+             |     +--ro flexi-n    flexi-n
+             |     +--ro flexi-m?   flexi-m
+             +--:(multi)
+                +--ro frequency-slots
+                   +--ro frequency-slot* [flexi-n]
+                      +--ro flexi-n    flexi-n
+                      +--ro flexi-m?   flexi-m
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:information-source-entry/tet:connectivity-matrices
+               /tet:label-restrictions/tet:label-restriction
+               /tet:label-start/tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--ro flexi-n?   flexi-n
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:information-source-entry/tet:connectivity-matrices
+               /tet:label-restrictions/tet:label-restriction
+               /tet:label-end/tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--ro flexi-n?   flexi-n
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:information-source-entry/tet:connectivity-matrices
+               /tet:label-restrictions/tet:label-restriction
+               /tet:label-step/tet:technology:
+       +--:(flexi-grid)
+          o--ro flexi-grid-channel-spacing?   identityref
+          +--ro flexi-ncfg?                   identityref
+          +--ro flexi-n-step?                 uint8
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:information-source-entry/tet:connectivity-matrices
+               /tet:underlay/tet:primary-path/tet:path-element/tet:type
+               /tet:label/tet:label-hop/tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--ro (single-or-super-channel)?
+             +--:(single)
+             |  +--ro flexi-n?              flexi-n
+             |  +--ro flexi-m?              flexi-m
+             o--:(super)
+             |  o--ro subcarrier-flexi-n* [flexi-n]
+             |     +--ro flexi-n    flexi-n
+             |     +--ro flexi-m?   flexi-m
+             +--:(multi)
+                +--ro frequency-slots
+                   +--ro frequency-slot* [flexi-n]
+                      +--ro flexi-n    flexi-n
+                      +--ro flexi-m?   flexi-m
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:information-source-entry/tet:connectivity-matrices
+               /tet:underlay/tet:backup-path/tet:path-element/tet:type
+               /tet:label/tet:label-hop/tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--ro (single-or-super-channel)?
+             +--:(single)
+             |  +--ro flexi-n?              flexi-n
+             |  +--ro flexi-m?              flexi-m
+             o--:(super)
+             |  o--ro subcarrier-flexi-n* [flexi-n]
+             |     +--ro flexi-n    flexi-n
+             |     +--ro flexi-m?   flexi-m
+             +--:(multi)
+                +--ro frequency-slots
+                   +--ro frequency-slot* [flexi-n]
+                      +--ro flexi-n    flexi-n
+                      +--ro flexi-m?   flexi-m
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:information-source-entry/tet:connectivity-matrices
+               /tet:optimizations/tet:algorithm/tet:metric
+               /tet:optimization-metric
+               /tet:explicit-route-exclude-objects
+               /tet:route-object-exclude-object/tet:type/tet:label
+               /tet:label-hop/tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--ro (single-or-super-channel)?
+             +--:(single)
+             |  +--ro flexi-n?              flexi-n
+             |  +--ro flexi-m?              flexi-m
+             o--:(super)
+             |  o--ro subcarrier-flexi-n* [flexi-n]
+             |     +--ro flexi-n    flexi-n
+             |     +--ro flexi-m?   flexi-m
+             +--:(multi)
+                +--ro frequency-slots
+                   +--ro frequency-slot* [flexi-n]
+                      +--ro flexi-n    flexi-n
+                      +--ro flexi-m?   flexi-m
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:information-source-entry/tet:connectivity-matrices
+               /tet:optimizations/tet:algorithm/tet:metric
+               /tet:optimization-metric
+               /tet:explicit-route-include-objects
+               /tet:route-object-include-object/tet:type/tet:label
+               /tet:label-hop/tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--ro (single-or-super-channel)?
+             +--:(single)
+             |  +--ro flexi-n?              flexi-n
+             |  +--ro flexi-m?              flexi-m
+             o--:(super)
+             |  o--ro subcarrier-flexi-n* [flexi-n]
+             |     +--ro flexi-n    flexi-n
+             |     +--ro flexi-m?   flexi-m
+             +--:(multi)
+                +--ro frequency-slots
+                   +--ro frequency-slot* [flexi-n]
+                      +--ro flexi-n    flexi-n
+                      +--ro flexi-m?   flexi-m
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:information-source-entry/tet:connectivity-matrices
+               /tet:path-properties/tet:path-route-objects
+               /tet:path-route-object/tet:type/tet:label/tet:label-hop
+               /tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--ro (single-or-super-channel)?
+             +--:(single)
+             |  +--ro flexi-n?              flexi-n
+             |  +--ro flexi-m?              flexi-m
+             o--:(super)
+             |  o--ro subcarrier-flexi-n* [flexi-n]
+             |     +--ro flexi-n    flexi-n
+             |     +--ro flexi-m?   flexi-m
+             +--:(multi)
+                +--ro frequency-slots
+                   +--ro frequency-slot* [flexi-n]
+                      +--ro flexi-n    flexi-n
+                      +--ro flexi-m?   flexi-m
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:information-source-entry/tet:connectivity-matrices
+               /tet:connectivity-matrix/tet:from/tet:label-restrictions
+               /tet:label-restriction/tet:label-start/tet:te-label
+               /tet:technology:
+       +--:(flexi-grid)
+          +--ro flexi-n?   flexi-n
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:information-source-entry/tet:connectivity-matrices
+               /tet:connectivity-matrix/tet:from/tet:label-restrictions
+               /tet:label-restriction/tet:label-end/tet:te-label
+               /tet:technology:
+       +--:(flexi-grid)
+          +--ro flexi-n?   flexi-n
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:information-source-entry/tet:connectivity-matrices
+               /tet:connectivity-matrix/tet:from/tet:label-restrictions
+               /tet:label-restriction/tet:label-step/tet:technology:
+       +--:(flexi-grid)
+          o--ro flexi-grid-channel-spacing?   identityref
+          +--ro flexi-ncfg?                   identityref
+          +--ro flexi-n-step?                 uint8
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:information-source-entry/tet:connectivity-matrices
+               /tet:connectivity-matrix/tet:to/tet:label-restrictions
+               /tet:label-restriction/tet:label-start/tet:te-label
+               /tet:technology:
+       +--:(flexi-grid)
+          +--ro flexi-n?   flexi-n
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:information-source-entry/tet:connectivity-matrices
+               /tet:connectivity-matrix/tet:to/tet:label-restrictions
+               /tet:label-restriction/tet:label-end/tet:te-label
+               /tet:technology:
+       +--:(flexi-grid)
+          +--ro flexi-n?   flexi-n
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:information-source-entry/tet:connectivity-matrices
+               /tet:connectivity-matrix/tet:to/tet:label-restrictions
+               /tet:label-restriction/tet:label-step/tet:technology:
+       +--:(flexi-grid)
+          o--ro flexi-grid-channel-spacing?   identityref
+          +--ro flexi-ncfg?                   identityref
+          +--ro flexi-n-step?                 uint8
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:information-source-entry/tet:connectivity-matrices
+               /tet:connectivity-matrix/tet:underlay/tet:primary-path
+               /tet:path-element/tet:type/tet:label/tet:label-hop
+               /tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--ro (single-or-super-channel)?
+             +--:(single)
+             |  +--ro flexi-n?              flexi-n
+             |  +--ro flexi-m?              flexi-m
+             o--:(super)
+             |  o--ro subcarrier-flexi-n* [flexi-n]
+             |     +--ro flexi-n    flexi-n
+             |     +--ro flexi-m?   flexi-m
+             +--:(multi)
+                +--ro frequency-slots
+                   +--ro frequency-slot* [flexi-n]
+                      +--ro flexi-n    flexi-n
+                      +--ro flexi-m?   flexi-m
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:information-source-entry/tet:connectivity-matrices
+               /tet:connectivity-matrix/tet:underlay/tet:backup-path
+               /tet:path-element/tet:type/tet:label/tet:label-hop
+               /tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--ro (single-or-super-channel)?
+             +--:(single)
+             |  +--ro flexi-n?              flexi-n
+             |  +--ro flexi-m?              flexi-m
+             o--:(super)
+             |  o--ro subcarrier-flexi-n* [flexi-n]
+             |     +--ro flexi-n    flexi-n
+             |     +--ro flexi-m?   flexi-m
+             +--:(multi)
+                +--ro frequency-slots
+                   +--ro frequency-slot* [flexi-n]
+                      +--ro flexi-n    flexi-n
+                      +--ro flexi-m?   flexi-m
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:information-source-entry/tet:connectivity-matrices
+               /tet:connectivity-matrix/tet:optimizations/tet:algorithm
+               /tet:metric/tet:optimization-metric
+               /tet:explicit-route-exclude-objects
+               /tet:route-object-exclude-object/tet:type/tet:label
+               /tet:label-hop/tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--ro (single-or-super-channel)?
+             +--:(single)
+             |  +--ro flexi-n?              flexi-n
+             |  +--ro flexi-m?              flexi-m
+             o--:(super)
+             |  o--ro subcarrier-flexi-n* [flexi-n]
+             |     +--ro flexi-n    flexi-n
+             |     +--ro flexi-m?   flexi-m
+             +--:(multi)
+                +--ro frequency-slots
+                   +--ro frequency-slot* [flexi-n]
+                      +--ro flexi-n    flexi-n
+                      +--ro flexi-m?   flexi-m
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:information-source-entry/tet:connectivity-matrices
+               /tet:connectivity-matrix/tet:optimizations/tet:algorithm
+               /tet:metric/tet:optimization-metric
+               /tet:explicit-route-include-objects
+               /tet:route-object-include-object/tet:type/tet:label
+               /tet:label-hop/tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--ro (single-or-super-channel)?
+             +--:(single)
+             |  +--ro flexi-n?              flexi-n
+             |  +--ro flexi-m?              flexi-m
+             o--:(super)
+             |  o--ro subcarrier-flexi-n* [flexi-n]
+             |     +--ro flexi-n    flexi-n
+             |     +--ro flexi-m?   flexi-m
+             +--:(multi)
+                +--ro frequency-slots
+                   +--ro frequency-slot* [flexi-n]
+                      +--ro flexi-n    flexi-n
+                      +--ro flexi-m?   flexi-m
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:information-source-entry/tet:connectivity-matrices
+               /tet:connectivity-matrix/tet:path-properties
+               /tet:path-route-objects/tet:path-route-object/tet:type
+               /tet:label/tet:label-hop/tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--ro (single-or-super-channel)?
+             +--:(single)
+             |  +--ro flexi-n?              flexi-n
+             |  +--ro flexi-m?              flexi-m
+             o--:(super)
+             |  o--ro subcarrier-flexi-n* [flexi-n]
+             |     +--ro flexi-n    flexi-n
+             |     +--ro flexi-m?   flexi-m
+             +--:(multi)
+                +--ro frequency-slots
+                   +--ro frequency-slot* [flexi-n]
+                      +--ro flexi-n    flexi-n
+                      +--ro flexi-m?   flexi-m
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:tunnel-termination-point
+               /tet:local-link-connectivities/tet:label-restrictions
+               /tet:label-restriction/tet:label-start/tet:te-label
+               /tet:technology:
+       +--:(flexi-grid)
+          +--rw flexi-n?   flexi-n
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:tunnel-termination-point
+               /tet:local-link-connectivities/tet:label-restrictions
+               /tet:label-restriction/tet:label-end/tet:te-label
+               /tet:technology:
+       +--:(flexi-grid)
+          +--rw flexi-n?   flexi-n
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:tunnel-termination-point
+               /tet:local-link-connectivities/tet:label-restrictions
+               /tet:label-restriction/tet:label-step/tet:technology:
+       +--:(flexi-grid)
+          o--rw flexi-grid-channel-spacing?   identityref
+          +--rw flexi-ncfg?                   identityref
+          +--rw flexi-n-step?                 uint8
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:tunnel-termination-point
+               /tet:local-link-connectivities/tet:underlay
+               /tet:primary-path/tet:path-element/tet:type/tet:label
+               /tet:label-hop/tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--rw (single-or-super-channel)?
+             +--:(single)
+             |  +--rw flexi-n?              flexi-n
+             |  +--rw flexi-m?              flexi-m
+             o--:(super)
+             |  o--rw subcarrier-flexi-n* [flexi-n]
+             |     +--rw flexi-n    flexi-n
+             |     +--rw flexi-m?   flexi-m
+             +--:(multi)
+                +--rw frequency-slots
+                   +--rw frequency-slot* [flexi-n]
+                      +--rw flexi-n    flexi-n
+                      +--rw flexi-m?   flexi-m
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:tunnel-termination-point
+               /tet:local-link-connectivities/tet:underlay
+               /tet:backup-path/tet:path-element/tet:type/tet:label
+               /tet:label-hop/tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--rw (single-or-super-channel)?
+             +--:(single)
+             |  +--rw flexi-n?              flexi-n
+             |  +--rw flexi-m?              flexi-m
+             o--:(super)
+             |  o--rw subcarrier-flexi-n* [flexi-n]
+             |     +--rw flexi-n    flexi-n
+             |     +--rw flexi-m?   flexi-m
+             +--:(multi)
+                +--rw frequency-slots
+                   +--rw frequency-slot* [flexi-n]
+                      +--rw flexi-n    flexi-n
+                      +--rw flexi-m?   flexi-m
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:tunnel-termination-point
+               /tet:local-link-connectivities/tet:optimizations
+               /tet:algorithm/tet:metric/tet:optimization-metric
+               /tet:explicit-route-exclude-objects
+               /tet:route-object-exclude-object/tet:type/tet:label
+               /tet:label-hop/tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--rw (single-or-super-channel)?
+             +--:(single)
+             |  +--rw flexi-n?              flexi-n
+             |  +--rw flexi-m?              flexi-m
+             o--:(super)
+             |  o--rw subcarrier-flexi-n* [flexi-n]
+             |     +--rw flexi-n    flexi-n
+             |     +--rw flexi-m?   flexi-m
+             +--:(multi)
+                +--rw frequency-slots
+                   +--rw frequency-slot* [flexi-n]
+                      +--rw flexi-n    flexi-n
+                      +--rw flexi-m?   flexi-m
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:tunnel-termination-point
+               /tet:local-link-connectivities/tet:optimizations
+               /tet:algorithm/tet:metric/tet:optimization-metric
+               /tet:explicit-route-include-objects
+               /tet:route-object-include-object/tet:type/tet:label
+               /tet:label-hop/tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--rw (single-or-super-channel)?
+             +--:(single)
+             |  +--rw flexi-n?              flexi-n
+             |  +--rw flexi-m?              flexi-m
+             o--:(super)
+             |  o--rw subcarrier-flexi-n* [flexi-n]
+             |     +--rw flexi-n    flexi-n
+             |     +--rw flexi-m?   flexi-m
+             +--:(multi)
+                +--rw frequency-slots
+                   +--rw frequency-slot* [flexi-n]
+                      +--rw flexi-n    flexi-n
+                      +--rw flexi-m?   flexi-m
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:tunnel-termination-point
+               /tet:local-link-connectivities/tet:path-properties
+               /tet:path-route-objects/tet:path-route-object/tet:type
+               /tet:label/tet:label-hop/tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--ro (single-or-super-channel)?
+             +--:(single)
+             |  +--ro flexi-n?              flexi-n
+             |  +--ro flexi-m?              flexi-m
+             o--:(super)
+             |  o--ro subcarrier-flexi-n* [flexi-n]
+             |     +--ro flexi-n    flexi-n
+             |     +--ro flexi-m?   flexi-m
+             +--:(multi)
+                +--ro frequency-slots
+                   +--ro frequency-slot* [flexi-n]
+                      +--ro flexi-n    flexi-n
+                      +--ro flexi-m?   flexi-m
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:tunnel-termination-point
+               /tet:local-link-connectivities
+               /tet:local-link-connectivity/tet:label-restrictions
+               /tet:label-restriction/tet:label-start/tet:te-label
+               /tet:technology:
+       +--:(flexi-grid)
+          +--rw flexi-n?   flexi-n
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:tunnel-termination-point
+               /tet:local-link-connectivities
+               /tet:local-link-connectivity/tet:label-restrictions
+               /tet:label-restriction/tet:label-end/tet:te-label
+               /tet:technology:
+       +--:(flexi-grid)
+          +--rw flexi-n?   flexi-n
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:tunnel-termination-point
+               /tet:local-link-connectivities
+               /tet:local-link-connectivity/tet:label-restrictions
+               /tet:label-restriction/tet:label-step/tet:technology:
+       +--:(flexi-grid)
+          o--rw flexi-grid-channel-spacing?   identityref
+          +--rw flexi-ncfg?                   identityref
+          +--rw flexi-n-step?                 uint8
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:tunnel-termination-point
+               /tet:local-link-connectivities
+               /tet:local-link-connectivity/tet:underlay
+               /tet:primary-path/tet:path-element/tet:type/tet:label
+               /tet:label-hop/tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--rw (single-or-super-channel)?
+             +--:(single)
+             |  +--rw flexi-n?              flexi-n
+             |  +--rw flexi-m?              flexi-m
+             o--:(super)
+             |  o--rw subcarrier-flexi-n* [flexi-n]
+             |     +--rw flexi-n    flexi-n
+             |     +--rw flexi-m?   flexi-m
+             +--:(multi)
+                +--rw frequency-slots
+                   +--rw frequency-slot* [flexi-n]
+                      +--rw flexi-n    flexi-n
+                      +--rw flexi-m?   flexi-m
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:tunnel-termination-point
+               /tet:local-link-connectivities
+               /tet:local-link-connectivity/tet:underlay/tet:backup-path
+               /tet:path-element/tet:type/tet:label/tet:label-hop
+               /tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--rw (single-or-super-channel)?
+             +--:(single)
+             |  +--rw flexi-n?              flexi-n
+             |  +--rw flexi-m?              flexi-m
+             o--:(super)
+             |  o--rw subcarrier-flexi-n* [flexi-n]
+             |     +--rw flexi-n    flexi-n
+             |     +--rw flexi-m?   flexi-m
+             +--:(multi)
+                +--rw frequency-slots
+                   +--rw frequency-slot* [flexi-n]
+                      +--rw flexi-n    flexi-n
+                      +--rw flexi-m?   flexi-m
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:tunnel-termination-point
+               /tet:local-link-connectivities
+               /tet:local-link-connectivity/tet:optimizations
+               /tet:algorithm/tet:metric/tet:optimization-metric
+               /tet:explicit-route-exclude-objects
+               /tet:route-object-exclude-object/tet:type/tet:label
+               /tet:label-hop/tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--rw (single-or-super-channel)?
+             +--:(single)
+             |  +--rw flexi-n?              flexi-n
+             |  +--rw flexi-m?              flexi-m
+             o--:(super)
+             |  o--rw subcarrier-flexi-n* [flexi-n]
+             |     +--rw flexi-n    flexi-n
+             |     +--rw flexi-m?   flexi-m
+             +--:(multi)
+                +--rw frequency-slots
+                   +--rw frequency-slot* [flexi-n]
+                      +--rw flexi-n    flexi-n
+                      +--rw flexi-m?   flexi-m
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:tunnel-termination-point
+               /tet:local-link-connectivities
+               /tet:local-link-connectivity/tet:optimizations
+               /tet:algorithm/tet:metric/tet:optimization-metric
+               /tet:explicit-route-include-objects
+               /tet:route-object-include-object/tet:type/tet:label
+               /tet:label-hop/tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--rw (single-or-super-channel)?
+             +--:(single)
+             |  +--rw flexi-n?              flexi-n
+             |  +--rw flexi-m?              flexi-m
+             o--:(super)
+             |  o--rw subcarrier-flexi-n* [flexi-n]
+             |     +--rw flexi-n    flexi-n
+             |     +--rw flexi-m?   flexi-m
+             +--:(multi)
+                +--rw frequency-slots
+                   +--rw frequency-slot* [flexi-n]
+                      +--rw flexi-n    flexi-n
+                      +--rw flexi-m?   flexi-m
+     augment /nw:networks/nw:network/nw:node/tet:te
+               /tet:tunnel-termination-point
+               /tet:local-link-connectivities
+               /tet:local-link-connectivity/tet:path-properties
+               /tet:path-route-objects/tet:path-route-object/tet:type
+               /tet:label/tet:label-hop/tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--ro (single-or-super-channel)?
+             +--:(single)
+             |  +--ro flexi-n?              flexi-n
+             |  +--ro flexi-m?              flexi-m
+             o--:(super)
+             |  o--ro subcarrier-flexi-n* [flexi-n]
+             |     +--ro flexi-n    flexi-n
+             |     +--ro flexi-m?   flexi-m
+             +--:(multi)
+                +--ro frequency-slots
+                   +--ro frequency-slot* [flexi-n]
+                      +--ro flexi-n    flexi-n
+                      +--ro flexi-m?   flexi-m
+     augment /nw:networks/nw:network/nt:link/tet:te
+               /tet:te-link-attributes/tet:underlay/tet:primary-path
+               /tet:path-element/tet:type/tet:label/tet:label-hop
+               /tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--rw (single-or-super-channel)?
+             +--:(single)
+             |  +--rw flexi-n?              flexi-n
+             |  +--rw flexi-m?              flexi-m
+             o--:(super)
+             |  o--rw subcarrier-flexi-n* [flexi-n]
+             |     +--rw flexi-n    flexi-n
+             |     +--rw flexi-m?   flexi-m
+             +--:(multi)
+                +--rw frequency-slots
+                   +--rw frequency-slot* [flexi-n]
+                      +--rw flexi-n    flexi-n
+                      +--rw flexi-m?   flexi-m
+     augment /nw:networks/nw:network/nt:link/tet:te
+               /tet:te-link-attributes/tet:underlay/tet:backup-path
+               /tet:path-element/tet:type/tet:label/tet:label-hop
+               /tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--rw (single-or-super-channel)?
+             +--:(single)
+             |  +--rw flexi-n?              flexi-n
+             |  +--rw flexi-m?              flexi-m
+             o--:(super)
+             |  o--rw subcarrier-flexi-n* [flexi-n]
+             |     +--rw flexi-n    flexi-n
+             |     +--rw flexi-m?   flexi-m
+             +--:(multi)
+                +--rw frequency-slots
+                   +--rw frequency-slot* [flexi-n]
+                      +--rw flexi-n    flexi-n
+                      +--rw flexi-m?   flexi-m
+     augment /nw:networks/nw:network/nt:link/tet:te
+               /tet:te-link-attributes/tet:label-restrictions
+               /tet:label-restriction/tet:label-start/tet:te-label
+               /tet:technology:
+       +--:(flexi-grid)
+          +--rw flexi-n?   flexi-n
+     augment /nw:networks/nw:network/nt:link/tet:te
+               /tet:te-link-attributes/tet:label-restrictions
+               /tet:label-restriction/tet:label-end/tet:te-label
+               /tet:technology:
+       +--:(flexi-grid)
+          +--rw flexi-n?   flexi-n
+     augment /nw:networks/nw:network/nt:link/tet:te
+               /tet:te-link-attributes/tet:label-restrictions
+               /tet:label-restriction/tet:label-step/tet:technology:
+       +--:(flexi-grid)
+          o--rw flexi-grid-channel-spacing?   identityref
+          +--rw flexi-ncfg?                   identityref
+          +--rw flexi-n-step?                 uint8
+     augment /nw:networks/nw:network/nt:link/tet:te
+               /tet:information-source-entry/tet:label-restrictions
+               /tet:label-restriction/tet:label-start/tet:te-label
+               /tet:technology:
+       +--:(flexi-grid)
+          +--ro flexi-n?   flexi-n
+     augment /nw:networks/nw:network/nt:link/tet:te
+               /tet:information-source-entry/tet:label-restrictions
+               /tet:label-restriction/tet:label-end/tet:te-label
+               /tet:technology:
+       +--:(flexi-grid)
+          +--ro flexi-n?   flexi-n
+     augment /nw:networks/nw:network/nt:link/tet:te
+               /tet:information-source-entry/tet:label-restrictions
+               /tet:label-restriction/tet:label-step/tet:technology:
+       +--:(flexi-grid)
+          o--ro flexi-grid-channel-spacing?   identityref
+          +--ro flexi-ncfg?                   identityref
+          +--ro flexi-n-step?                 uint8
+     augment /nw:networks/tet:te/tet:templates/tet:link-template
+               /tet:te-link-attributes/tet:underlay/tet:primary-path
+               /tet:path-element/tet:type/tet:label/tet:label-hop
+               /tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--rw (single-or-super-channel)?
+             +--:(single)
+             |  +--rw flexi-n?              flexi-n
+             |  +--rw flexi-m?              flexi-m
+             o--:(super)
+             |  o--rw subcarrier-flexi-n* [flexi-n]
+             |     +--rw flexi-n    flexi-n
+             |     +--rw flexi-m?   flexi-m
+             +--:(multi)
+                +--rw frequency-slots
+                   +--rw frequency-slot* [flexi-n]
+                      +--rw flexi-n    flexi-n
+                      +--rw flexi-m?   flexi-m
+     augment /nw:networks/tet:te/tet:templates/tet:link-template
+               /tet:te-link-attributes/tet:underlay/tet:backup-path
+               /tet:path-element/tet:type/tet:label/tet:label-hop
+               /tet:te-label/tet:technology:
+       +--:(flexi-grid)
+          +--rw (single-or-super-channel)?
+             +--:(single)
+             |  +--rw flexi-n?              flexi-n
+             |  +--rw flexi-m?              flexi-m
+             o--:(super)
+             |  o--rw subcarrier-flexi-n* [flexi-n]
+             |     +--rw flexi-n    flexi-n
+             |     +--rw flexi-m?   flexi-m
+             +--:(multi)
+                +--rw frequency-slots
+                   +--rw frequency-slot* [flexi-n]
+                      +--rw flexi-n    flexi-n
+                      +--rw flexi-m?   flexi-m
+     augment /nw:networks/tet:te/tet:templates/tet:link-template
+               /tet:te-link-attributes/tet:label-restrictions
+               /tet:label-restriction/tet:label-start/tet:te-label
+               /tet:technology:
+       +--:(flexi-grid)
+          +--rw flexi-n?   flexi-n
+     augment /nw:networks/tet:te/tet:templates/tet:link-template
+               /tet:te-link-attributes/tet:label-restrictions
+               /tet:label-restriction/tet:label-end/tet:te-label
+               /tet:technology:
+       +--:(flexi-grid)
+          +--rw flexi-n?   flexi-n
+     augment /nw:networks/tet:te/tet:templates/tet:link-template
+               /tet:te-link-attributes/tet:label-restrictions
+               /tet:label-restriction/tet:label-step/tet:technology:
+       +--:(flexi-grid)
+          o--rw flexi-grid-channel-spacing?   identityref
+          +--rw flexi-ncfg?                   identityref
+          +--rw flexi-n-step?                 uint8
 
 Acknowledgments
 
