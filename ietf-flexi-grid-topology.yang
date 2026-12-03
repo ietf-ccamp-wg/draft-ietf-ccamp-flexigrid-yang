@@ -1,37 +1,36 @@
 module ietf-flexi-grid-topology {
   yang-version 1.1;
   namespace "urn:ietf:params:xml:ns:yang:ietf-flexi-grid-topology";
-  prefix "flexgt";
+  prefix flexgt;
 
   import ietf-network {
-    prefix "nw";
+    prefix nw;
     reference
       "RFC 8345: A YANG Data Model for Network Topologies";
   }
-
   import ietf-network-topology {
-    prefix "nt";
+    prefix nt;
     reference
       "RFC 8345: A YANG Data Model for Network Topologies";
   }
-
   import ietf-te-topology {
-    prefix "tet";
+    prefix tet;
     reference
       "RFC 8795: YANG Data Model for Traffic Engineering
        (TE) Topologies";
   }
-
   import ietf-layer0-types {
-    prefix "l0-types";
+    prefix l0-types;
     reference
-      "RFC YYYY: A YANG Data Model for Layer 0 Types";
+      "RFC YYYY: Common YANG Data Types for Layer 0 Optical
+       Networks";
   }
+
   /* Note: The RFC Editor will replace YYYY with the number assigned
      to the RFC once draft-ietf-ccamp-rfc9093-bis becomes an RFC.*/
 
   organization
-     "IETF CCAMP Working Group";
+    "IETF CCAMP Working Group";
   contact
     "WG Web: <https://datatracker.ietf.org/wg/ccamp/>
 
@@ -47,21 +46,17 @@ module ietf-flexi-grid-topology {
              <mailto:zhenghaomian@huawei.com>
 
      Editor: Daniel King
-             <mailto:d.king@lancaster.ac.uk>
+             <mailto:daniel@olddog.co.uk>
 
      Editor: Young Lee
              <mailto:younglee.tx@gmail.com>";
-
   description
-    "This YANG module defines a topology model for flexi-grid 
-     optical networks. The model augments the technology-agnostic 
-     TE topology model with flexi-grid technology specific 
+    "This YANG module defines a topology model for flexi-grid
+     optical networks. The model augments the technology-agnostic
+     TE topology model with flexi-grid technology specific
      definitions, based on RFC 7698 and RFC 7699.
 
-     The model fully conforms to the Network Management Datastore 
-     Architecture (NMDA).
-
-     Copyright (c) 2023 IETF Trust and the persons identified
+     Copyright (c) 2026 IETF Trust and the persons identified
      as authors of the code.  All rights reserved.
 
      Redistribution and use in source and binary forms, with
@@ -71,6 +66,10 @@ module ietf-flexi-grid-topology {
      Legal Provisions Relating to IETF Documents
      (https://trustee.ietf.org/license-info).
 
+     All revisions of IETF and IANA published modules can be found
+     at the YANG Parameters registry group
+     (https://www.iana.org/assignments/yang-parameters).
+
      This version of this YANG module is part of RFC XXXX; see
      the RFC itself for full legal notices.
 
@@ -79,14 +78,14 @@ module ietf-flexi-grid-topology {
      'MAY', and 'OPTIONAL' in this document are to be interpreted as
      described in BCP 14 (RFC 2119) (RFC 8174) when, and only when,
      they appear in all capitals, as shown here.";
-    reference
-      "RFC 7698: Framework and Requirements for GMPLS-Based Control 
-        of Flexi-Grid Dense Wavelength Division Multiplexing 
-        (DWDM) Networks;
-      RFC 7699: Generalized Labels for the Flexi-Grid in Lambda 
-        Switch Capable (LSC) Label Switching Routers.";
+  reference
+    "RFC 7698: Framework and Requirements for GMPLS-Based Control
+      of Flexi-Grid Dense Wavelength Division Multiplexing
+      (DWDM) Networks;
+     RFC 7699: Generalized Labels for the Flexi-Grid in Lambda
+      Switch Capable (LSC) Label Switching Routers.";
 
-  revision 2023-12-15 {
+  revision 2026-12-01 {
     description
       "Initial Version";
     reference
@@ -101,16 +100,16 @@ module ietf-flexi-grid-topology {
 
   grouping label-range-info {
     description
-      "Flexi-grid-specific label range related information with a 
-      presence container indicating whether the label range is a 
-      flexi-grid label range.";
+      "Flexi-grid-specific label range related information with a
+       presence container indicating whether the label range is a
+       flexi-grid label range.";
     container flexi-grid-label-range {
       presence
         "Indicates the label range is a flexi-grid label range.
-        
-        This container MUST NOT be present if there are other 
-        presence containers or attributes indicating another type 
-        of label range.";
+
+         This container MUST NOT be present if there are other
+         presence containers or attributes indicating another type
+         of label range.";
       description
         "Flexi-grid-specific label range related information.";
       uses l0-types:flexi-grid-label-range-info;
@@ -135,13 +134,14 @@ module ietf-flexi-grid-topology {
 
   augment "/nw:networks/nw:network/nw:node/tet:te"
         + "/tet:te-node-attributes" {
-    when "/nw:networks/nw:network/nw:network-types"
-       + "/tet:te-topology/flexgt:flexi-grid-topology" {
+    when '../../../nw:network-types/tet:te-topology/'
+       + 'flexgt:flexi-grid-topology' {
       description
-      "Augmentation parameters apply only for networks with
-       flexi-grid topology type.";
+        "Augmentation parameters apply only for networks with
+         flexi-grid topology type.";
     }
-    description "Augment TE node attributes.";
+    description
+      "Augment TE node attributes.";
     container flexi-grid-node {
       presence "The TE node is a flexi-grid node.";
       description
@@ -156,8 +156,8 @@ module ietf-flexi-grid-topology {
   augment "/nw:networks/nw:network/nw:node/tet:te/"
         + "tet:te-node-attributes/tet:connectivity-matrices/"
         + "tet:label-restrictions/tet:label-restriction" {
-    when "../../../../../../nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when '../../../../../../nw:network-types/tet:te-topology/'
+       + 'flexgt:flexi-grid-topology' {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -172,8 +172,8 @@ module ietf-flexi-grid-topology {
         + "tet:te-node-attributes/tet:connectivity-matrices/"
         + "tet:connectivity-matrix/tet:from/"
         + "tet:label-restrictions/tet:label-restriction" {
-    when "../../../../../../../../nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -188,8 +188,8 @@ module ietf-flexi-grid-topology {
         + "tet:te-node-attributes/tet:connectivity-matrices/"
         + "tet:connectivity-matrix/tet:to/"
         + "tet:label-restrictions/tet:label-restriction" {
-    when "../../../../../../../../nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -199,12 +199,13 @@ module ietf-flexi-grid-topology {
        of the connectivity matrix entry.";
     uses label-range-info;
   }
+
   augment "/nw:networks/nw:network/nw:node/tet:te/"
         + "tet:information-source-entry/"
         + "tet:connectivity-matrices/tet:label-restrictions/"
         + "tet:label-restriction" {
-    when "../../../../../../nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -219,8 +220,8 @@ module ietf-flexi-grid-topology {
         + "tet:information-source-entry/tet:connectivity-matrices/"
         + "tet:connectivity-matrix/"
         + "tet:from/tet:label-restrictions/tet:label-restriction" {
-    when "../../../../../../../../nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -235,8 +236,8 @@ module ietf-flexi-grid-topology {
         + "tet:information-source-entry/tet:connectivity-matrices/"
         + "tet:connectivity-matrix/"
         + "tet:to/tet:label-restrictions/tet:label-restriction" {
-    when "../../../../../../../../nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -251,15 +252,15 @@ module ietf-flexi-grid-topology {
         + "tet:tunnel-termination-point/"
         + "tet:local-link-connectivities/"
         + "tet:label-restrictions/tet:label-restriction" {
-    when "../../../../../../nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
     }
     description
       "Augment TE label range information for the Tunnel
-      Termination Point (TTP) Local Link Connectivities.";
+       Termination Point (TTP) Local Link Connectivities.";
     uses label-range-info;
   }
 
@@ -268,8 +269,8 @@ module ietf-flexi-grid-topology {
         + "tet:local-link-connectivities/"
         + "tet:local-link-connectivity/"
         + "tet:label-restrictions/tet:label-restriction" {
-    when "../../../../../../../nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -283,8 +284,8 @@ module ietf-flexi-grid-topology {
   augment "/nw:networks/nw:network/nt:link/tet:te/"
         + "tet:te-link-attributes/"
         + "tet:label-restrictions/tet:label-restriction" {
-    when "../../../../../nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -297,8 +298,8 @@ module ietf-flexi-grid-topology {
   augment "/nw:networks/nw:network/nt:link/tet:te/"
         + "tet:information-source-entry/"
         + "tet:label-restrictions/tet:label-restriction" {
-    when "../../../../../nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -326,8 +327,8 @@ module ietf-flexi-grid-topology {
         + "tet:label-restrictions/tet:label-restriction/"
         + "tet:label-start/"
         + "tet:te-label/tet:technology" {
-    when "../../../../../../../../nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -345,8 +346,8 @@ module ietf-flexi-grid-topology {
         + "tet:label-restrictions/"
         + "tet:label-restriction/tet:label-end/"
         + "tet:te-label/tet:technology" {
-    when "../../../../../../../../nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -364,8 +365,8 @@ module ietf-flexi-grid-topology {
         + "tet:label-restrictions/"
         + "tet:label-restriction/tet:label-step/"
         + "tet:technology" {
-    when "../../../../../../../nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -383,9 +384,9 @@ module ietf-flexi-grid-topology {
         + "tet:underlay/tet:primary-path/tet:path-element/"
         + "tet:type/tet:label/tet:label-hop/"
         + "tet:te-label/tet:technology" {
-    when "../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -403,9 +404,9 @@ module ietf-flexi-grid-topology {
         + "tet:underlay/tet:backup-path/tet:path-element/"
         + "tet:type/tet:label/tet:label-hop/"
         + "tet:te-label/tet:technology" {
-    when "../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -426,9 +427,9 @@ module ietf-flexi-grid-topology {
         + "tet:route-object-exclude-object/"
         + "tet:type/tet:label/tet:label-hop/"
         + "tet:te-label/tet:technology" {
-    when "../../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -450,9 +451,9 @@ module ietf-flexi-grid-topology {
         + "tet:route-object-include-object/"
         + "tet:type/tet:label/tet:label-hop/"
         + "tet:te-label/tet:technology" {
-    when "../../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -471,9 +472,9 @@ module ietf-flexi-grid-topology {
         + "tet:path-properties/tet:path-route-objects/"
         + "tet:path-route-object/tet:type/tet:label/tet:label-hop/"
         + "tet:te-label/tet:technology" {
-    when "../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -492,9 +493,9 @@ module ietf-flexi-grid-topology {
         + "tet:label-restrictions/tet:label-restriction/"
         + "tet:label-start/"
         + "tet:te-label/tet:technology" {
-    when "../../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -513,9 +514,9 @@ module ietf-flexi-grid-topology {
         + "tet:label-restrictions/tet:label-restriction/"
         + "tet:label-end/"
         + "tet:te-label/tet:technology" {
-    when "../../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -534,9 +535,9 @@ module ietf-flexi-grid-topology {
         + "tet:label-restrictions/tet:label-restriction/"
         + "tet:label-step/"
         + "tet:technology" {
-    when "../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -555,9 +556,9 @@ module ietf-flexi-grid-topology {
         + "tet:label-restrictions/tet:label-restriction/"
         + "tet:label-start/"
         + "tet:te-label/tet:technology" {
-    when "../../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -576,9 +577,9 @@ module ietf-flexi-grid-topology {
         + "tet:label-restrictions/tet:label-restriction/"
         + "tet:label-end/"
         + "tet:te-label/tet:technology" {
-    when "../../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -597,9 +598,9 @@ module ietf-flexi-grid-topology {
         + "tet:label-restrictions/tet:label-restriction/"
         + "tet:label-step/"
         + "tet:technology" {
-    when "../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -618,9 +619,9 @@ module ietf-flexi-grid-topology {
         + "tet:underlay/tet:primary-path/tet:path-element/"
         + "tet:type/tet:label/tet:label-hop/"
         + "tet:te-label/tet:technology" {
-    when "../../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -639,9 +640,9 @@ module ietf-flexi-grid-topology {
         + "tet:underlay/tet:backup-path/tet:path-element/"
         + "tet:type/tet:label/tet:label-hop/"
         + "tet:te-label/tet:technology" {
-    when "../../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -661,9 +662,9 @@ module ietf-flexi-grid-topology {
         + "tet:explicit-route-exclude-objects/"
         + "tet:route-object-exclude-object/tet:type/"
         + "tet:label/tet:label-hop/tet:te-label/tet:technology" {
-    when "../../../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -683,9 +684,9 @@ module ietf-flexi-grid-topology {
         + "tet:explicit-route-include-objects/"
         + "tet:route-object-include-object/tet:type/"
         + "tet:label/tet:label-hop/tet:te-label/tet:technology" {
-    when "../../../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -704,9 +705,9 @@ module ietf-flexi-grid-topology {
         + "tet:path-properties/tet:path-route-objects/"
         + "tet:path-route-object/tet:type/"
         + "tet:label/tet:label-hop/tet:te-label/tet:technology" {
-    when "../../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -724,9 +725,9 @@ module ietf-flexi-grid-topology {
         + "tet:connectivity-matrices/tet:label-restrictions/"
         + "tet:label-restriction/"
         + "tet:label-start/tet:te-label/tet:technology" {
-    when "../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -744,9 +745,9 @@ module ietf-flexi-grid-topology {
         + "tet:connectivity-matrices/tet:label-restrictions/"
         + "tet:label-restriction/"
         + "tet:label-end/tet:te-label/tet:technology" {
-    when "../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -764,9 +765,9 @@ module ietf-flexi-grid-topology {
         + "tet:connectivity-matrices/tet:label-restrictions/"
         + "tet:label-restriction/"
         + "tet:label-step/tet:technology" {
-    when "../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -781,11 +782,12 @@ module ietf-flexi-grid-topology {
 
   augment "/nw:networks/nw:network/nw:node/tet:te/"
         + "tet:information-source-entry/tet:connectivity-matrices/"
-        + "tet:underlay/tet:primary-path/tet:path-element/tet:type/"
-        + "tet:label/tet:label-hop/tet:te-label/tet:technology" {
-    when "../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+        + "tet:underlay/tet:primary-path/tet:path-element/"
+        + "tet:type/tet:label/tet:label-hop/"
+        + "tet:te-label/tet:technology" {
+    when "../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -803,9 +805,9 @@ module ietf-flexi-grid-topology {
         + "tet:information-source-entry/tet:connectivity-matrices/"
         + "tet:underlay/tet:backup-path/tet:path-element/tet:type/"
         + "tet:label/tet:label-hop/tet:te-label/tet:technology" {
-    when "../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -826,9 +828,9 @@ module ietf-flexi-grid-topology {
         + "tet:explicit-route-exclude-objects/"
         + "tet:route-object-exclude-object/tet:type/"
         + "tet:label/tet:label-hop/tet:te-label/tet:technology" {
-    when "../../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -849,9 +851,9 @@ module ietf-flexi-grid-topology {
         + "tet:explicit-route-include-objects/"
         + "tet:route-object-include-object/tet:type/"
         + "tet:label/tet:label-hop/tet:te-label/tet:technology" {
-    when "../../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -870,9 +872,9 @@ module ietf-flexi-grid-topology {
         + "tet:path-properties/tet:path-route-objects/"
         + "tet:path-route-object/tet:type/"
         + "tet:label/tet:label-hop/tet:te-label/tet:technology" {
-    when "../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -891,9 +893,9 @@ module ietf-flexi-grid-topology {
         + "tet:from/tet:label-restrictions/"
         + "tet:label-restriction/"
         + "tet:label-start/tet:te-label/tet:technology" {
-    when "../../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -905,15 +907,16 @@ module ietf-flexi-grid-topology {
       uses l0-types:flexi-grid-label-start-end;
     }
   }
+
   augment "/nw:networks/nw:network/nw:node/tet:te/"
         + "tet:information-source-entry/tet:connectivity-matrices/"
         + "tet:connectivity-matrix/"
         + "tet:from/tet:label-restrictions/"
         + "tet:label-restriction/"
         + "tet:label-end/tet:te-label/tet:technology" {
-    when "../../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -932,9 +935,9 @@ module ietf-flexi-grid-topology {
         + "tet:from/tet:label-restrictions/"
         + "tet:label-restriction/"
         + "tet:label-step/tet:technology" {
-    when "../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -952,9 +955,9 @@ module ietf-flexi-grid-topology {
         + "tet:connectivity-matrix/"
         + "tet:to/tet:label-restrictions/tet:label-restriction/"
         + "tet:label-start/tet:te-label/tet:technology" {
-    when "../../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -972,9 +975,9 @@ module ietf-flexi-grid-topology {
         + "tet:connectivity-matrix/"
         + "tet:to/tet:label-restrictions/tet:label-restriction/"
         + "tet:label-end/tet:te-label/tet:technology" {
-    when "../../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -992,9 +995,9 @@ module ietf-flexi-grid-topology {
         + "tet:connectivity-matrix/"
         + "tet:to/tet:label-restrictions/tet:label-restriction/"
         + "tet:label-step/tet:technology" {
-    when "../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -1010,11 +1013,12 @@ module ietf-flexi-grid-topology {
   augment "/nw:networks/nw:network/nw:node/tet:te/"
         + "tet:information-source-entry/tet:connectivity-matrices/"
         + "tet:connectivity-matrix/"
-        + "tet:underlay/tet:primary-path/tet:path-element/tet:type/"
-        + "tet:label/tet:label-hop/tet:te-label/tet:technology" {
-    when "../../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+        + "tet:underlay/tet:primary-path/tet:path-element/"
+        + "tet:type/tet:label/tet:label-hop/"
+        + "tet:te-label/tet:technology" {
+    when "../../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -1032,9 +1036,9 @@ module ietf-flexi-grid-topology {
         + "tet:connectivity-matrix/"
         + "tet:underlay/tet:backup-path/tet:path-element/tet:type/"
         + "tet:label/tet:label-hop/tet:te-label/tet:technology" {
-    when "../../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -1055,9 +1059,9 @@ module ietf-flexi-grid-topology {
         + "tet:explicit-route-exclude-objects/"
         + "tet:route-object-exclude-object/tet:type/"
         + "tet:label/tet:label-hop/tet:te-label/tet:technology" {
-    when "../../../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -1079,9 +1083,9 @@ module ietf-flexi-grid-topology {
         + "tet:explicit-route-include-objects/"
         + "tet:route-object-include-object/tet:type/"
         + "tet:label/tet:label-hop/tet:te-label/tet:technology" {
-    when "../../../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -1101,9 +1105,9 @@ module ietf-flexi-grid-topology {
         + "tet:path-properties/tet:path-route-objects/"
         + "tet:path-route-object/tet:type/"
         + "tet:label/tet:label-hop/tet:te-label/tet:technology" {
-    when "../../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -1117,14 +1121,14 @@ module ietf-flexi-grid-topology {
   }
 
   augment "/nw:networks/nw:network/nw:node/tet:te/"
-      + "tet:tunnel-termination-point/"
-      + "tet:local-link-connectivities/"
-      + "tet:label-restrictions/tet:label-restriction/"
-      + "tet:label-start/"
-      + "tet:te-label/tet:technology" {
-    when "../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+        + "tet:tunnel-termination-point/"
+        + "tet:local-link-connectivities/"
+        + "tet:label-restrictions/tet:label-restriction/"
+        + "tet:label-start/"
+        + "tet:te-label/tet:technology" {
+    when "../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -1142,10 +1146,10 @@ module ietf-flexi-grid-topology {
         + "tet:local-link-connectivities/"
         + "tet:label-restrictions/tet:label-restriction/"
         + "tet:label-end/"
-        + "tet:te-label/tet:technology"{
-    when "../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+        + "tet:te-label/tet:technology" {
+    when "../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -1163,10 +1167,10 @@ module ietf-flexi-grid-topology {
         + "tet:local-link-connectivities/"
         + "tet:label-restrictions/tet:label-restriction/"
         + "tet:label-step/"
-        + "tet:technology"{
-    when "../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+        + "tet:technology" {
+    when "../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -1182,11 +1186,12 @@ module ietf-flexi-grid-topology {
   augment "/nw:networks/nw:network/nw:node/tet:te/"
         + "tet:tunnel-termination-point/"
         + "tet:local-link-connectivities/"
-        + "tet:underlay/tet:primary-path/tet:path-element/tet:type/"
-        + "tet:label/tet:label-hop/tet:te-label/tet:technology" {
-    when "../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+        + "tet:underlay/tet:primary-path/tet:path-element/"
+        + "tet:type/tet:label/tet:label-hop/"
+        + "tet:te-label/tet:technology" {
+    when "../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -1204,9 +1209,9 @@ module ietf-flexi-grid-topology {
         + "tet:local-link-connectivities/"
         + "tet:underlay/tet:backup-path/tet:path-element/tet:type/"
         + "tet:label/tet:label-hop/tet:te-label/tet:technology" {
-    when "../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -1227,9 +1232,9 @@ module ietf-flexi-grid-topology {
         + "tet:explicit-route-exclude-objects/"
         + "tet:route-object-exclude-object/tet:type/"
         + "tet:label/tet:label-hop/tet:te-label/tet:technology" {
-    when "../../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -1251,9 +1256,9 @@ module ietf-flexi-grid-topology {
         + "tet:explicit-route-include-objects/"
         + "tet:route-object-include-object/tet:type/"
         + "tet:label/tet:label-hop/tet:te-label/tet:technology" {
-    when "../../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -1273,9 +1278,9 @@ module ietf-flexi-grid-topology {
         + "tet:path-properties/tet:path-route-objects/"
         + "tet:path-route-object/tet:type/"
         + "tet:label/tet:label-hop/tet:te-label/tet:technology" {
-    when "../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -1294,9 +1299,9 @@ module ietf-flexi-grid-topology {
         + "tet:local-link-connectivity/"
         + "tet:label-restrictions/tet:label-restriction/"
         + "tet:label-start/tet:te-label/tet:technology" {
-    when "../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -1315,9 +1320,9 @@ module ietf-flexi-grid-topology {
         + "tet:local-link-connectivity/"
         + "tet:label-restrictions/tet:label-restriction/"
         + "tet:label-end/tet:te-label/tet:technology" {
-    when "../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -1336,9 +1341,9 @@ module ietf-flexi-grid-topology {
         + "tet:local-link-connectivity/"
         + "tet:label-restrictions/tet:label-restriction/"
         + "tet:label-step/tet:technology" {
-    when "../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -1355,11 +1360,12 @@ module ietf-flexi-grid-topology {
         + "tet:tunnel-termination-point/"
         + "tet:local-link-connectivities/"
         + "tet:local-link-connectivity/"
-        + "tet:underlay/tet:primary-path/tet:path-element/tet:type/"
-        + "tet:label/tet:label-hop/tet:te-label/tet:technology" {
-    when "../../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+        + "tet:underlay/tet:primary-path/tet:path-element/"
+        + "tet:type/tet:label/tet:label-hop/"
+        + "tet:te-label/tet:technology" {
+    when "../../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -1378,9 +1384,9 @@ module ietf-flexi-grid-topology {
         + "tet:local-link-connectivity/"
         + "tet:underlay/tet:backup-path/tet:path-element/tet:type/"
         + "tet:label/tet:label-hop/tet:te-label/tet:technology" {
-    when "../../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -1402,9 +1408,9 @@ module ietf-flexi-grid-topology {
         + "tet:explicit-route-exclude-objects/"
         + "tet:route-object-exclude-object/tet:type/"
         + "tet:label/tet:label-hop/tet:te-label/tet:technology" {
-    when "../../../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -1427,9 +1433,9 @@ module ietf-flexi-grid-topology {
         + "tet:explicit-route-include-objects/"
         + "tet:route-object-include-object/tet:type/"
         + "tet:label/tet:label-hop/tet:te-label/tet:technology" {
-    when "../../../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -1450,9 +1456,9 @@ module ietf-flexi-grid-topology {
         + "tet:path-properties/tet:path-route-objects/"
         + "tet:path-route-object/tet:type/"
         + "tet:label/tet:label-hop/tet:te-label/tet:technology" {
-    when "../../../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -1464,13 +1470,15 @@ module ietf-flexi-grid-topology {
       uses l0-types:flexi-grid-label-hop;
     }
   }
+
   augment "/nw:networks/nw:network/nt:link/tet:te/"
         + "tet:te-link-attributes/"
-        + "tet:underlay/tet:primary-path/tet:path-element/tet:type/"
-        + "tet:label/tet:label-hop/tet:te-label/tet:technology" {
-    when "../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+        + "tet:underlay/tet:primary-path/tet:path-element/"
+        + "tet:type/tet:label/tet:label-hop/"
+        + "tet:te-label/tet:technology" {
+    when "../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -1487,9 +1495,9 @@ module ietf-flexi-grid-topology {
         + "tet:te-link-attributes/"
         + "tet:underlay/tet:backup-path/tet:path-element/tet:type/"
         + "tet:label/tet:label-hop/tet:te-label/tet:technology" {
-    when "../../../../../../../../"
-       + "nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../../
+          nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -1506,8 +1514,8 @@ module ietf-flexi-grid-topology {
         + "tet:te-link-attributes/"
         + "tet:label-restrictions/tet:label-restriction/"
         + "tet:label-start/tet:te-label/tet:technology" {
-    when "../../../../../../../nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -1523,8 +1531,8 @@ module ietf-flexi-grid-topology {
         + "tet:te-link-attributes/"
         + "tet:label-restrictions/tet:label-restriction/"
         + "tet:label-end/tet:te-label/tet:technology" {
-    when "../../../../../../../nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -1540,8 +1548,8 @@ module ietf-flexi-grid-topology {
         + "tet:te-link-attributes/"
         + "tet:label-restrictions/tet:label-restriction/"
         + "tet:label-step/tet:technology" {
-    when "../../../../../../nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -1557,8 +1565,8 @@ module ietf-flexi-grid-topology {
         + "tet:information-source-entry/"
         + "tet:label-restrictions/tet:label-restriction/"
         + "tet:label-start/tet:te-label/tet:technology" {
-    when "../../../../../../../nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -1575,8 +1583,8 @@ module ietf-flexi-grid-topology {
         + "tet:information-source-entry/"
         + "tet:label-restrictions/tet:label-restriction/"
         + "tet:label-end/tet:te-label/tet:technology" {
-    when "../../../../../../../nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../../nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -1593,8 +1601,8 @@ module ietf-flexi-grid-topology {
         + "tet:information-source-entry/"
         + "tet:label-restrictions/tet:label-restriction/"
         + "tet:label-step/tet:technology" {
-    when "../../../../../../nw:network-types/tet:te-topology/"
-       + "flexgt:flexi-grid-topology" {
+    when "../../../../../../nw:network-types/tet:te-topology/
+          flexgt:flexi-grid-topology" {
       description
         "Augmentation parameters apply only for networks with
          flexi-grid topology type.";
@@ -1609,8 +1617,9 @@ module ietf-flexi-grid-topology {
 
   augment "/nw:networks/tet:te/tet:templates/"
         + "tet:link-template/tet:te-link-attributes/"
-        + "tet:underlay/tet:primary-path/tet:path-element/tet:type/"
-        + "tet:label/tet:label-hop/tet:te-label/tet:technology" {
+        + "tet:underlay/tet:primary-path/tet:path-element/"
+        + "tet:type/tet:label/tet:label-hop/"
+        + "tet:te-label/tet:technology" {
     description
       "Augment TE label hop for the underlay primary path
        of the TE link template.";

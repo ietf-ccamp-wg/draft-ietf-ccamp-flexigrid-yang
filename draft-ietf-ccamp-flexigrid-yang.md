@@ -12,9 +12,11 @@ v: 3
 area: "Routing"
 workgroup: "CCAMP Working Group"
 keyword:
- - next generation
- - unicorn
- - sparkling distributed ledger
+ - flexi-grid
+ - DWDM
+ - optical network
+ - TE topology
+ - YANG
 venue:
   group: "Common Control and Measurement Plane"
   type: "Working Group"
@@ -102,9 +104,8 @@ normative:
 --- abstract
 
 This document defines a YANG module for managing flexi-grid optical
-networks.  The model defined in this document specifies a flexi-grid
-traffic engineering database that is used to describe the topology of
-a flexi-grid network.  It is based on and augments existing YANG
+networks.  The model defined in this document describes the
+traffic engineering topology of a flexi-grid network.  It is based on and augments existing YANG
 models that describe network and traffic engineering topologies.
 
 --- middle
@@ -125,7 +126,7 @@ optimization of bandwidth usage.
 DWDM networks while {{!RFC7699}} defines generalized labels for the use
 of GMPLS in flexi-grid networks.
 
-{{!RFC8363}} provides extensions to the OSPF-TE protocol so as to
+{{?RFC8363}} provides extensions to the OSPF-TE protocol so as to
 support GMPLS control of flexi-grid networks.
 
 This document presents a YANG data model {{!RFC7950}} for flexi-grid
@@ -135,30 +136,29 @@ is independent of control plane protocols.
 
 This document identifies the flexi-grid components, parameters, and
 their values.  It characterizes the features and the performances of
-the flexi-grid elements.  For this, it augments {{!RFC8795}}, and
-imports the generic Layer 0 types and use of "media-channel" defined
-in {{!I-D.ietf-ccamp-rfc9093-bis}}.
+the flexi-grid elements.  For this, it augments the
+"ietf-te-topology" module {{!RFC8795}} and uses the Layer 0 types and
+groupings defined in {{!I-D.ietf-ccamp-rfc9093-bis}}.
 
 An application example in {{example}} is also provided to better
 understand the utility of this YANG model.
 
-A partner document defines a second YANG module that described flexi-
-grid tunnels, i.e., the paths from source to destination through a
-number of intermediate nodes {{?I-D.ietf-ccamp-flexigrid-tunnel-yang}}.
+A companion document {{?I-D.ietf-ccamp-wdm-tunnel-yang}} defines a YANG
+data model for WDM tunnels, including flexi-grid tunnels, i.e., the
+paths from source to destination through a number of intermediate
+nodes.
 
 Impairment-aware traffic engineering topology is described in
 {{?I-D.ietf-ccamp-optical-impairment-topology-yang}}.
-
-The YANG data model defined in this document conforms to the Network
-Management Datastore Architecture (NMDA) {{!RFC8342}}.
 
 # Terminology
 
 Refer to {{?RFC7698}} and {{!RFC7699}} for the key terms used in this
 document.
 
-The following terms are defined in {{!RFC7950}} and are not redefined
-here:
+The terminology for describing YANG data models is found in
+{{!RFC7950}}.  The following terms are defined in {{!RFC7950}} and are
+not redefined here:
 
 - client
 
@@ -177,8 +177,22 @@ here:
 
 - state data
 
-The terminology for describing YANG data models is found in
-{{!RFC7950}}.
+The following terms are defined in {{!RFC8795}} and are not redefined
+here:
+
+- TE topology
+
+- TE node
+
+- TE link
+
+- Link Termination Point (LTP)
+
+- Tunnel Termination Point (TTP)
+
+## Requirements Language
+
+{::boilerplate bcp14-tagged}
 
 # Tree Diagram
 
@@ -202,18 +216,22 @@ prefixes from {{!I-D.ietf-ccamp-rfc9093-bis}}, {{!RFC8345}}, and {{!RFC8795}}.
 | tet         | ietf-te-topology         | {{!RFC8795}}    |
 {: #tab-prefixes title="Prefixes and corresponding YANG modules"}
 
-RFC Editor Note:
-Please replace XXXX with the RFC number assigned to this document.
-Please replace YYYY with the RFC numbers assigned to {{!I-D.ietf-ccamp-rfc9093-bis}}.
-Please remove this note.
+\[Note to RFC Editor:
+Throughout this document, including the YANG module, please replace
+XXXX with the RFC number assigned to this document and YYYY with the
+RFC number assigned to {{!I-D.ietf-ccamp-rfc9093-bis}}, and update the
+revision date of the YANG module to the date of publication.
+Please remove this note.]
 
 {: #example}
 
 # Example of Use
 
-In order to explain how this model is used, we provide the following
-example.  An optical network usually has multiple transponders,
-switches (nodes) and links.  {{fig-topo}} shows a simple topology.
+This section illustrates how the flexi-grid topology model is used to
+describe a network, so that the role of the augmentations defined in
+this document can be understood.  An optical network usually has
+multiple transponders, switches (nodes) and links.  {{fig-topo}} shows
+a simple topology.
 
 ~~~~ ascii-art
       +----------+                                        +----------+
@@ -235,39 +253,42 @@ switches (nodes) and links.  {{fig-topo}} shows a simple topology.
 ~~~~
 {: #fig-topo title="Topology Example"}
 
-In order to configure a flexi-grid network to interconnect transponders A and E, first of all we have to populate the flexi-grid topology YANG model with all elements in the network:
+To describe a flexi-grid network that interconnects transponders A and
+E, the flexi-grid topology YANG model is populated with all the
+elements of the network:
 
-- We define the transponders within nodes A and E as tunnel
-termination points (TTPs) and provide their internal local link
-connectivity towards the node interfaces.  We also provide the
-identifiers, addresses and interfaces of nodes A and B.
+- The transponders within nodes A and E are represented as Tunnel
+Termination Points (TTPs), together with their local link
+connectivity towards the node interfaces.  The identifiers, addresses
+and interfaces of nodes A and E are also provided.
 
-- We do the same for the nodes B, C and D, providing their
-identifiers, addresses and interfaces, as well as the internal
-connectivity matrix between interfaces.
+- Nodes B, C and D are described in the same way, with their
+identifiers, addresses and interfaces, as well as the connectivity
+matrix between their interfaces.
 
-- Then, we also define the links 1 to 5 that interconnect nodes,
-indicating which flexi-grid labels are available.
+- Links 1 to 5, which interconnect the nodes, are described together
+with the flexi-grid labels that are available on each of them.
 
-- Other information, such as the slot frequency and granularity are
+- Other information, such as the slot frequency and granularity, is
 also provided.
 
-# YANG Data Model for Flexi-Grid Topology
-
-## Flexi-Grid Topology Data Model Overview
+# Overview of the Flexi-Grid Topology Model
 
 This document describes the data model for flexi-grid topology.  As a
-classic traffic engineering (TE) technology, flexi-grid provides WDM
-switching in transport network.  Therefore the YANG module presented
-in this document augments from a more generic TE network topology
-data model, i.e., the ietf-te-topology, as specified in {{!RFC8795}},
-following the guidelines provided in section 6 of {{!RFC8795}}.
+classic traffic engineering (TE) technology, flexi-grid provides
+Wavelength Division Multiplexing (WDM) switching in transport
+networks.  Therefore, the YANG data model defined in this document
+extends the generic TE network topology data model {{!RFC8795}}.
+Specifically, the "ietf-flexi-grid-topology" YANG module augments the
+"ietf-te-topology" module following the guidelines provided in
+{{Section 6 of !RFC8795}}.
 
 Common types, identities, and groupings defined in {{!I-D.ietf-ccamp-rfc9093-bis}} are
 reused in this document.
 
-The figure below shows the augmentation relationship between YANG
-models.
+{{fig-model-hierarchy}} illustrates the augmentation relationship
+between the "ietf-flexi-grid-topology" and "ietf-te-topology" YANG
+modules.
 
 ~~~~ ascii-art
                         +-------------------------+
@@ -281,27 +302,27 @@ models.
            Flexi-Grid   | ietf-flexi-grid-topology |
                         +--------------------------+
 ~~~~
-{: #fig-model-hierachy title="Relationship between Flexi-Grid and TE topology models"}
+{: #fig-model-hierarchy title="Relationship between Flexi-Grid and TE topology models"}
 
 The entities and TE attributes, such as node, termination points and
 links, are still applicable for describing a flexi-grid topology and
 the model presented in this document only specifies the technology-
 specific attributes/information.
 
-The flexi-grid specific attributes and label format is defined in
+The flexi-grid specific attributes and label format are defined in
 {{!RFC7699}}, including the grid type, nominal central frequency granularity, slot width
 granularity, n and m parameters.  A collection of common data types
 have also been specified in {{!I-D.ietf-ccamp-rfc9093-bis}}, and used in this document for
 augmentation of the generic TE topology model.
 
-The YANG module ietf-flexi-grid-topology defined in this document
-conforms to the Network Management Datastore Architecture (NMDA)
-defined in {{!RFC8342}}.
+The following subsections describe the augmentations using excerpts
+of the tree diagram.  The complete tree diagram of the module is
+provided in {{tree}}.
 
 ## Augmentations for Flexi-Grid Topology and Node
 
-There are a few characteristics augmenting to the generic TE
-topology.
+This module adds a small number of flexi-grid specific attributes to
+the generic TE topology.
 
 Following the guidelines in {{!RFC8795}}, a flexi-grid-topology network-
 type is specified as the indicator of flexi-grid in the topology as
@@ -322,7 +343,7 @@ Grid node as shown in {{fig-node-type}}.
                   /tet:te-node-attributes:
             +--rw flexi-grid-node!
 ~~~~
-{: #fig-node-type title="Flex-Grid Node Augmentation"}
+{: #fig-node-type title="Flexi-Grid Node Augmentation"}
 
 It is assumed that all the flexi-grid nodes are reconfigurable.
 
@@ -352,86 +373,153 @@ technology specific attributes using the flexi-grid-label-start-end,
 flexi-grid-label-hop and flexi-grid-label-step groupings defined in
 {{!I-D.ietf-ccamp-rfc9093-bis}}.
 
-# YANG Model (Tree Structure) for Flexi-Grid Topology
+Apart from the flexi-grid-topology network type itself, the
+augmentations of the data nodes that are located within a network
+are conditional: they are valid only when the flexi-grid-topology
+network type is present in the network that contains them.  The
+augmentations of the TE link templates carry no such condition.  The
+templates are located under /nw:networks/tet:te/tet:templates, that
+is, outside any network, and therefore there is no network type
+against which a condition could be evaluated.
 
-~~~~ ascii-art
-{::include-fold ./ietf-flexi-grid-topology.tree}
-~~~~
-{: #fig-flexig-topo-tree artwork-name="ietf-flexi-grid-topology.tree"}
+# YANG Module for Flexi-Grid Topology
 
-# The YANG Code for Flexi-grid topology
+The ietf-flexi-grid-topology module imports modules defined in
+{{!RFC8345}}, {{!RFC8795}} and {{!I-D.ietf-ccamp-rfc9093-bis}}, and
+refers to {{?RFC7698}} and {{!RFC7699}}.
 
 ~~~~ yang
 {::include ./ietf-flexi-grid-topology.yang}
 ~~~~
-{: #fig-flexig-topo-yang sourcecode-markers="true" sourcecode-name="ietf-flexi-grid-topology@2023-12-15.yang"}
+{: sourcecode-markers="true" sourcecode-name="ietf-flexi-grid-topology@2026-12-01.yang"}
 
 # Security Considerations
 
-The YANG module specified in this document defines a schema for data
-that is designed to be accessed via network management protocols such
-as NETCONF {{!RFC6241}} or RESTCONF {{!RFC8040}}.  The lowest NETCONF layer
-is the secure transport layer, and the mandatory-to-implement secure
-transport is Secure Shell (SSH) {{!RFC6242}}.  The lowest RESTCONF layer
-is HTTPS, and the mandatory-to-implement secure transport is
-Transport Layer Security (TLS) {{!RFC8446}}.
+This section is modeled after the template described in Section 3.7.1
+of {{?RFC9907}}.
 
-The NETCONF access control model {{!RFC8341}} provides the means to
-restrict access for particular NETCONF users to a preconfigured
-subset of all available NETCONF protocol operations and content.  The
-NETCONF Protocol SSH {{!RFC6242}} describes a method for invoking and
-running NETCONF within a SSH session as an SSH subsystem.  The
-Network Configuration Access Control Model (NACM) {{!RFC8341}} provides
-the means to restrict access for particular NETCONF or RESTCONF users
-to a preconfigured subset of all available NETCONF or RESTCONF
-protocol operations and content.
+The "ietf-flexi-grid-topology" YANG module defines a data model that
+is designed to be accessed via YANG-based management protocols, such
+as the Network Configuration Protocol (NETCONF) {{?RFC6241}} and
+RESTCONF {{?RFC8040}}.  These YANG-based management protocols (1) have
+to use a secure transport layer (e.g., SSH {{?RFC4253}}, TLS
+{{?RFC9846}}, and QUIC {{?RFC9000}}) and (2) have to use mutual
+authentication (e.g., for SSH, the SSH Authentication Protocol
+{{?RFC4252}}).
 
-A number of configuration data nodes defined in this document are
-writable/deletable (i.e., "config true").  These data nodes may be
-considered sensitive or vulnerable in some network environments.
+The Network Configuration Access Control Model (NACM) {{!RFC8341}}
+provides the means to restrict access for particular NETCONF or
+RESTCONF users to a preconfigured subset of all available NETCONF or
+RESTCONF protocol operations and content.
 
 There are a number of data nodes defined in this YANG module that are
-writable/creatable/deletable (i.e., config true, which is the
-default).  These data nodes may be considered sensitive or vulnerable
-in some network environments.  Write operations (e.g., edit-config)
-to these data nodes without proper protection can have a negative
-effect on network operations.  These are the subtrees and data nodes
-and their sensitivity/vulnerability:
+writable/creatable/deletable (i.e., "config true", which is the
+default).  All writable data nodes are likely to be reasonably
+sensitive or vulnerable in some network environments.  Write
+operations (e.g., edit-config) and delete operations to these data
+nodes without proper protection or authentication can have a negative
+effect on network operations.  The following subtrees and data nodes
+have particular sensitivities/vulnerabilities:
 
-~~~~ ascii-art
-      /nw:networks/nw:network/nw:network-types/tet:te-topology
-      /nw:networks/nw:network/nt:link/tet:te/tet:te-link-attributes
-      /nw:networks/nw:network/nw:node/nt:termination-point/tet:te
-      /nw:networks/nw:network/nw:node/tet:te/tet:te-node-attributes
-      /te-connectivity-matrices/te-connectivity-matrix/tet:path-
-      constraints/tet:te-bandwidth/tet:technology
-      /nw:networks/nw:network/nw:node/tet:te
-      /tet:tunnel-termination-point/tet:local-link-connectivities
-      /tet:label-restrictions/tet:label-restriction
-~~~~
+flexi-grid-topology:
+: This presence container is added to the network types of a network
+  and identifies the network as a flexi-grid network.  The other data
+  nodes that this module adds to a network are valid only when it is
+  present.  Creating it in a network that is not a flexi-grid network
+  misrepresents the technology of that network to the clients of the
+  topology; deleting it invalidates the flexi-grid specific data of
+  the network.
+
+flexi-grid-node:
+: This presence container is added to the TE node attributes and
+  identifies a TE node as a flexi-grid node.  An unauthorized change
+  misrepresents the switching technology of the node, which can lead
+  to paths being computed through nodes that cannot support them or to
+  capable nodes being excluded.
+
+flexi-grid-label-range:
+: This container and its child nodes (grid-type, priority,
+  slot-width-granularity, min-slot-width-factor and
+  max-slot-width-factor) are added to the label restrictions of TE
+  links, TE link templates, connectivity matrices and TTP local link
+  connectivities.  They describe the frequency ranges and the slot
+  widths that are available for use.  Incorrect values can cause path
+  computation to fail, to exclude spectrum that is available, or to
+  select spectrum that is not available or not supported, resulting in
+  failures to set up services, inefficient use of the spectrum, or
+  interference with existing services.
+
+flexi-grid labels:
+: The data nodes of the "flexi-grid" case (flexi-n, flexi-m,
+  flexi-ncfg, flexi-n-step and the frequency-slots container) are
+  added to the label-start, label-end, label-step and label-hop
+  occurrences of the TE topology model.  They identify the frequency
+  slots that bound a label restriction and the frequency slots that
+  are used by the hops of underlay paths.  Incorrect values have the
+  same effects as those described for flexi-grid-label-range and, for
+  underlay paths, misrepresent the spectrum that is in use.
+
+Some of the readable data nodes in this YANG module may be considered
+sensitive or vulnerable in some network environments.  It is thus
+important to control read access (e.g., via get, get-config, or
+notification) to these data nodes.  Specifically, the following
+subtrees and data nodes have particular sensitivities/vulnerabilities:
+
+- All the data nodes listed above, including where they appear as
+  read-only state data in the information-source-entry lists of TE
+  nodes and TE links.  They reveal which networks and nodes use
+  flexi-grid technology, the spectrum that each node and link
+  supports, and the spectrum that is available or in use.  This
+  information describes the capacity and the utilization of the
+  optical network of an operator; it may be commercially sensitive and
+  could be used to prepare an attack on the network.
+
+This YANG module uses groupings from other YANG modules that define
+nodes that may be considered sensitive or vulnerable in network
+environments.  Refer to the Security Considerations of
+{{!I-D.ietf-ccamp-rfc9093-bis}} for information as to which nodes may
+be considered sensitive or vulnerable in network environments.
+
+The data nodes defined in this module are added to the data models
+defined in {{!RFC8345}} and {{!RFC8795}}.  The security considerations
+of those documents also apply.
 
 # IANA Considerations
 
-IANA is requested to assigned a new URI from the "IETF XML Registry"
-{{!RFC3688}} as follows:
+IANA is requested to register the following URI in the "ns" registry
+within the "IETF XML Registry" group {{!RFC3688}}:
 
-~~~~ ascii-art
-         URI: urn:ietf:params:xml:ns:yang:ietf-flexi-grid-topology
-         Registrant Contact: The IESG
-         XML: N/A; the requested URI is an XML namespace.
+~~~~
+   URI:  urn:ietf:params:xml:ns:yang:ietf-flexi-grid-topology
+   Registrant Contact:  The IESG
+   XML:  N/A; the requested URI is an XML namespace.
 ~~~~
 
-IANA is requested to assign a new YANG module name in the "YANG
-Module Names" registry {{!RFC6020}} as follows:
+IANA is requested to register the following YANG module in the "YANG
+Module Names" registry {{!RFC6020}} within the "YANG Parameters"
+registry group.
 
-~~~~ ascii-art
-         Name: ietf-flexi-grid-topology
-         Namespace: urn:ietf:params:xml:ns:yang:ietf-flexi-grid-topology
-         Prefix: flexgt
-         Reference: RFC XXXX
+~~~~
+   Name:  ietf-flexi-grid-topology
+   Maintained by IANA?  N
+   Namespace:  urn:ietf:params:xml:ns:yang:ietf-flexi-grid-topology
+   Prefix:  flexgt
+   Reference:  RFC XXXX
 ~~~~
 
 --- back
+
+{: #tree}
+
+# Tree Diagram of the Flexi-Grid Topology Model
+
+The complete tree diagram of the ietf-flexi-grid-topology module is
+shown below.  The meaning of the symbols is defined in {{?RFC8340}}.
+
+~~~~ ascii-art
+{::include-fold ./ietf-flexi-grid-topology.tree}
+~~~~
+{: artwork-name="ietf-flexi-grid-topology.tree"}
 
 # Acknowledgments
 {:numbered="false"}
