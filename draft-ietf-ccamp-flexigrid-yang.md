@@ -137,7 +137,7 @@ is independent of control plane protocols.
 This document identifies the flexi-grid components, parameters, and
 their values.  It characterizes the features and the performances of
 the flexi-grid elements.  For this, it augments the
-ietf-te-topology model {{!RFC8795}} and uses the Layer 0 types and
+"ietf-te-topology" module {{!RFC8795}} and uses the Layer 0 types and
 groupings defined in {{!I-D.ietf-ccamp-rfc9093-bis}}.
 
 An application example in {{example}} is also provided to better
@@ -150,9 +150,6 @@ nodes.
 
 Impairment-aware traffic engineering topology is described in
 {{?I-D.ietf-ccamp-optical-impairment-topology-yang}}.
-
-The YANG data model defined in this document conforms to the Network
-Management Datastore Architecture (NMDA) {{!RFC8342}}.
 
 # Terminology
 
@@ -212,7 +209,7 @@ prefixes from {{!I-D.ietf-ccamp-rfc9093-bis}}, {{!RFC8345}}, and {{!RFC8795}}.
 
 | Prefix      | YANG module              | Reference       |
 |-------------|--------------------------|-----------------+
-| l0-types    | ietf-layer0-types        | {{!I-D.ietf-ccamp-rfc9093-bis}} |
+| l0-types    | ietf-layer0-types        | \[RFCYYYY]      |
 | flexgt      | ietf-flexi-grid-topology | RFC XXXX        |
 | nw          | ietf-network             | {{!RFC8345}}    |
 | nt          | ietf-network-topology    | {{!RFC8345}}    |
@@ -280,16 +277,18 @@ also provided.
 This document describes the data model for flexi-grid topology.  As a
 classic traffic engineering (TE) technology, flexi-grid provides
 Wavelength Division Multiplexing (WDM) switching in transport
-networks.  Therefore the YANG module presented in this document
-augments a more generic TE network topology data model, i.e., the
-ietf-te-topology, as specified in {{!RFC8795}}, following the
-guidelines provided in Section 6 of {{!RFC8795}}.
+networks.  Therefore, the YANG data model defined in this document
+extends the generic TE network topology data model {{!RFC8795}}.
+Specifically, the "ietf-flexi-grid-topology" YANG module augments the
+"ietf-te-topology" module following the guidelines provided in
+{{Section 6 of !RFC8795}}.
 
 Common types, identities, and groupings defined in {{!I-D.ietf-ccamp-rfc9093-bis}} are
 reused in this document.
 
-The figure below shows the augmentation relationship between YANG
-models.
+{{fig-model-hierarchy}} illustrates the augmentation relationship
+between the "ietf-flexi-grid-topology" and "ietf-te-topology" YANG
+modules.
 
 ~~~~ ascii-art
                         +-------------------------+
@@ -303,7 +302,7 @@ models.
            Flexi-Grid   | ietf-flexi-grid-topology |
                         +--------------------------+
 ~~~~
-{: #fig-model-hierachy title="Relationship between Flexi-Grid and TE topology models"}
+{: #fig-model-hierarchy title="Relationship between Flexi-Grid and TE topology models"}
 
 The entities and TE attributes, such as node, termination points and
 links, are still applicable for describing a flexi-grid topology and
@@ -315,10 +314,6 @@ The flexi-grid specific attributes and label format are defined in
 granularity, n and m parameters.  A collection of common data types
 have also been specified in {{!I-D.ietf-ccamp-rfc9093-bis}}, and used in this document for
 augmentation of the generic TE topology model.
-
-The YANG module ietf-flexi-grid-topology defined in this document
-conforms to the Network Management Datastore Architecture (NMDA)
-defined in {{!RFC8342}}.
 
 The following subsections describe the augmentations using excerpts
 of the tree diagram.  The complete tree diagram of the module is
@@ -396,7 +391,7 @@ refers to {{?RFC7698}} and {{!RFC7699}}.
 ~~~~ yang
 {::include ./ietf-flexi-grid-topology.yang}
 ~~~~
-{: sourcecode-markers="true" sourcecode-name="ietf-flexi-grid-topology@2026-11-30.yang"}
+{: sourcecode-markers="true" sourcecode-name="ietf-flexi-grid-topology@2026-12-01.yang"}
 
 # Security Considerations
 
@@ -405,11 +400,12 @@ of {{?RFC9907}}.
 
 The "ietf-flexi-grid-topology" YANG module defines a data model that
 is designed to be accessed via YANG-based management protocols, such
-as the Network Configuration Protocol (NETCONF) {{!RFC6241}} and
+as the Network Configuration Protocol (NETCONF) {{?RFC6241}} and
 RESTCONF {{?RFC8040}}.  These YANG-based management protocols (1) have
-to use a secure transport layer (e.g., Secure Shell (SSH) {{?RFC4252}},
-TLS {{?RFC9846}}, and QUIC {{?RFC9000}}) and (2) have to use mutual
-authentication.
+to use a secure transport layer (e.g., SSH {{?RFC4253}}, TLS
+{{?RFC9846}}, and QUIC {{?RFC9000}}) and (2) have to use mutual
+authentication (e.g., for SSH, the SSH Authentication Protocol
+{{?RFC4252}}).
 
 The Network Configuration Access Control Model (NACM) {{!RFC8341}}
 provides the means to restrict access for particular NETCONF or
@@ -418,12 +414,12 @@ RESTCONF protocol operations and content.
 
 There are a number of data nodes defined in this YANG module that are
 writable/creatable/deletable (i.e., "config true", which is the
-default).  All writable data nodes are likely to be sensitive or
-vulnerable in some network environments.  Write operations (e.g.,
-edit-config) and delete operations to these data nodes without proper
-protection or authentication can have a negative effect on network
-operations.  The following subtrees and data nodes have particular
-sensitivities/vulnerabilities:
+default).  All writable data nodes are likely to be reasonably
+sensitive or vulnerable in some network environments.  Write
+operations (e.g., edit-config) and delete operations to these data
+nodes without proper protection or authentication can have a negative
+effect on network operations.  The following subtrees and data nodes
+have particular sensitivities/vulnerabilities:
 
 flexi-grid-topology:
 : This presence container is added to the network types of a network
@@ -478,7 +474,11 @@ subtrees and data nodes have particular sensitivities/vulnerabilities:
   optical network of an operator; it may be commercially sensitive and
   could be used to prepare an attack on the network.
 
-This YANG module does not define any RPC or action operations.
+This YANG module uses groupings from other YANG modules that define
+nodes that may be considered sensitive or vulnerable in network
+environments.  Refer to the Security Considerations of
+{{!I-D.ietf-ccamp-rfc9093-bis}} for information as to which nodes may
+be considered sensitive or vulnerable in network environments.
 
 The data nodes defined in this module are added to the data models
 defined in {{!RFC8345}} and {{!RFC8795}}.  The security considerations

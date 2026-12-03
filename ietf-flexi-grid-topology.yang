@@ -56,9 +56,6 @@ module ietf-flexi-grid-topology {
      TE topology model with flexi-grid technology specific
      definitions, based on RFC 7698 and RFC 7699.
 
-     The model fully conforms to the Network Management Datastore
-     Architecture (NMDA).
-
      Copyright (c) 2026 IETF Trust and the persons identified
      as authors of the code.  All rights reserved.
 
