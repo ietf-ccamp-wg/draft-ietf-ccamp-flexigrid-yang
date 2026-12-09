@@ -391,7 +391,7 @@ refers to {{?RFC7698}} and {{!RFC7699}}.
 ~~~~ yang
 {::include ./ietf-flexi-grid-topology.yang}
 ~~~~
-{: sourcecode-markers="true" sourcecode-name="ietf-flexi-grid-topology@2026-12-01.yang"}
+{: sourcecode-markers="true" sourcecode-name="ietf-flexi-grid-topology@2026-12-09.yang"}
 
 # Security Considerations
 
