@@ -223,9 +223,7 @@ RFC number assigned to {{!I-D.ietf-ccamp-rfc9093-bis}}, and update the
 revision date of the YANG module to the date of publication.
 Please remove this note.]
 
-{: #example}
-
-# Example of Use
+# Example of Use {#example}
 
 This section illustrates how the flexi-grid topology model is used to
 describe a network, so that the role of the augmentations defined in
@@ -359,9 +357,7 @@ is sufficient to also describe the spectrum resources within a flexi-
 grid network.  Therefore, the model does not define any augmentation
 for the te-bandwidth containers defined in {{!RFC8795}}.
 
-{: #flexi-label}
-
-## Label Augmentation
+## Label Augmentation {#flexi-label}
 
 The model augments all the occurrences of the label-restriction list
 in {{!RFC8795}} with flexi-grid technology specific attributes using the
@@ -509,9 +505,7 @@ registry group.
 
 --- back
 
-{: #tree}
-
-# Tree Diagram of the Flexi-Grid Topology Model
+# Tree Diagram of the Flexi-Grid Topology Model  {#tree}
 
 The complete tree diagram of the ietf-flexi-grid-topology module is
 shown below.  The meaning of the symbols is defined in {{?RFC8340}}.
@@ -520,6 +514,23 @@ shown below.  The meaning of the symbols is defined in {{?RFC8340}}.
 {::include-fold ./ietf-flexi-grid-topology.tree}
 ~~~~
 {: artwork-name="ietf-flexi-grid-topology.tree"}
+
+# JSON Example
+
+This appendix provides an example of a JSON-encoded {{?RFC7951}} instance data tree
+that instantiates the "ietf-flexi-grid-topology" module for the flexi-grid topology
+depicted in {{fig-topo}} of {{example}}.
+The JSON payload is folded using the mechanism defined in {{?RFC8792}}.
+
+Because the links within the flexi-grid network are bidirectional and symmetrical,
+link attributes (e.g., support for flexi-grid switching capability and the flexi-grid label range)
+are instantiated only on the link representing the forward direction.
+The link representing the reverse direction is instantiated without any
+attributes other than its name to indicate this symmetry.
+
+~~~~ json
+{::include-fold json/flexi-grid-topology-example.json}
+~~~~
 
 # Acknowledgments
 {:numbered="false"}
