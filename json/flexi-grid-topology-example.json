@@ -1,0 +1,518 @@
+{
+  "ietf-network:networks": {
+    "network": [
+      {
+        "network-id": "example:flexi-grid-topology-example",
+        "network-types": {
+          "ietf-te-topology:te-topology": {
+            "ietf-flexi-grid-topology:flexi-grid-topology": {}
+          }
+        },
+        "ietf-te-topology:te-topology-identifier": {
+          "topology-id": "flexi-grid-topology-example"
+        },
+        "ietf-te-topology:te": {},
+        "node": [
+          {
+            "node-id": "example:A",
+            "ietf-te-topology:te-node-id": "192.0.0.1",
+            "ietf-te-topology:te": {
+              "te-node-attributes": {
+                "name": "Flexi-grid Node A",
+                "ietf-flexi-grid-topology:flexi-grid-node": {}
+              },
+              "tunnel-termination-point": [
+                {
+                  "tunnel-tp-id": "AQ==",
+                  "name": "Transponder A",
+                  "switching-capability": "ietf-layer0-types:switching-flexi-grid-lsc",
+                  "encoding": "ietf-te-types:lsp-encoding-lambda"
+                }
+              ]
+            },
+            "ietf-network-topology:termination-point": [
+              {
+                "tp-id": "example:A-1",
+                "ietf-te-topology:te-tp-id": 1,
+                "ietf-te-topology:te": {
+                  "name": "Interface 1 of Node A"
+                }
+              },
+              {
+                "tp-id": "example:A-4",
+                "ietf-te-topology:te-tp-id": 4,
+                "ietf-te-topology:te": {
+                  "name": "Interface 4 of Node A"
+                }
+              }
+            ]
+          },
+          {
+            "node-id": "example:B",
+            "ietf-te-topology:te-node-id": "192.0.0.2",
+            "ietf-te-topology:te": {
+              "te-node-attributes": {
+                "name": "Flexi-grid Node B",
+                "ietf-flexi-grid-topology:flexi-grid-node": {}
+              }
+            },
+            "ietf-network-topology:termination-point": [
+              {
+                "tp-id": "example:B-1",
+                "ietf-te-topology:te-tp-id": 1,
+                "ietf-te-topology:te": {
+                  "name": "Interface 1 of Node B"
+                }
+              },
+              {
+                "tp-id": "example:B-2",
+                "ietf-te-topology:te-tp-id": 2,
+                "ietf-te-topology:te": {
+                  "name": "Interface 2 of Node B"
+                }
+              }
+            ]
+          },
+          {
+            "node-id": "example:C",
+            "ietf-te-topology:te-node-id": "192.0.0.3",
+            "ietf-te-topology:te": {
+              "te-node-attributes": {
+                "name": "Flexi-grid Node C",
+                "ietf-flexi-grid-topology:flexi-grid-node": {}
+              }
+            },
+            "ietf-network-topology:termination-point": [
+              {
+                "tp-id": "example:C-2",
+                "ietf-te-topology:te-tp-id": 2,
+                "ietf-te-topology:te": {
+                  "name": "Interface 2 of Node C"
+                }
+              },
+              {
+                "tp-id": "example:C-3",
+                "ietf-te-topology:te-tp-id": 3,
+                "ietf-te-topology:te": {
+                  "name": "Interface 3 of Node C"
+                }
+              }
+            ]
+          },
+          {
+            "node-id": "example:D",
+            "ietf-te-topology:te-node-id": "192.0.0.4",
+            "ietf-te-topology:te": {
+              "te-node-attributes": {
+                "name": "Flexi-grid Node D",
+                "ietf-flexi-grid-topology:flexi-grid-node": {}
+              }
+            },
+            "ietf-network-topology:termination-point": [
+              {
+                "tp-id": "example:D-4",
+                "ietf-te-topology:te-tp-id": 4,
+                "ietf-te-topology:te": {
+                  "name": "Interface 4 of Node D"
+                }
+              },
+              {
+                "tp-id": "example:D-5",
+                "ietf-te-topology:te-tp-id": 5,
+                "ietf-te-topology:te": {
+                  "name": "Interface 5 of Node D"
+                }
+              }
+            ]
+          },
+          {
+            "node-id": "example:E",
+            "ietf-te-topology:te-node-id": "192.0.0.5",
+            "ietf-te-topology:te": {
+              "te-node-attributes": {
+                "name": "Flexi-grid Node E",
+                "ietf-flexi-grid-topology:flexi-grid-node": {}
+              },
+              "tunnel-termination-point": [
+                {
+                  "tunnel-tp-id": "AQ==",
+                  "name": "Transponder E",
+                  "switching-capability": "ietf-layer0-types:switching-flexi-grid-lsc",
+                  "encoding": "ietf-te-types:lsp-encoding-lambda"
+                }
+              ]
+            },
+            "ietf-network-topology:termination-point": [
+              {
+                "tp-id": "example:E-3",
+                "ietf-te-topology:te-tp-id": 3,
+                "ietf-te-topology:te": {
+                  "name": "Interface 3 of Node E"
+                }
+              },
+              {
+                "tp-id": "example:E-5",
+                "ietf-te-topology:te-tp-id": 5,
+                "ietf-te-topology:te": {
+                  "name": "Interface 5 of Node E"
+                }
+              }
+            ]
+          }
+        ],
+        "ietf-network-topology:link": [
+          {
+            "link-id": "example:link/Link-1-forward",
+            "source": {
+              "source-node": "example:A",
+              "source-tp": "example:A-1"
+            },
+            "destination": {
+              "dest-node": "example:B",
+              "dest-tp": "example:B-1"
+            },
+            "ietf-te-topology:te": {
+              "te-link-attributes": {
+                "name": "Link 1 between Node A and Node B (forward direction)",
+                "interface-switching-capability": [
+                  {
+                    "switching-capability": "ietf-layer0-types:switching-flexi-grid-lsc",
+                    "encoding": "ietf-te-types:lsp-encoding-lambda"
+                  }
+                ],
+                "label-restrictions": {
+                  "label-restriction": [
+                    {
+                      "index": 1,
+                      "restriction": "inclusive",
+                      "ietf-flexi-grid-topology:flexi-grid-label-range": {
+                        "grid-type": "ietf-layer0-types:flexi-grid-dwdm",
+                        "flexi-grid": {
+                          "slot-width-granularity": "ietf-layer0-types:flexi-swg-12p5ghz",
+                          "min-slot-width-factor": 2,
+                          "max-slot-width-factor": 8
+                        }
+                      },
+                      "label-start": {
+                        "te-label": {
+                          "ietf-flexi-grid-topology:flexi-grid-label": {
+                            "flexi-n": -30
+                          },
+                          "direction": "forward"
+                        }
+                      },
+                      "label-end": {
+                        "te-label": {
+                          "ietf-flexi-grid-topology:flexi-grid-label": {
+                            "flexi-n": 30
+                          },
+                          "direction": "forward"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "link-id": "example:link/Link-1-reverse",
+            "source": {
+              "source-node": "example:B",
+              "source-tp": "example:B-1"
+            },
+            "destination": {
+              "dest-node": "example:A",
+              "dest-tp": "example:A-1"
+            },
+            "ietf-te-topology:te": {
+              "te-link-attributes": {
+                "name": "Link 1 between Node A and Node B (reverse direction)"
+              }
+            }
+          },
+          {
+            "link-id": "example:link/Link-2-forward",
+            "source": {
+              "source-node": "example:B",
+              "source-tp": "example:B-2"
+            },
+            "destination": {
+              "dest-node": "example:C",
+              "dest-tp": "example:C-2"
+            },
+            "ietf-te-topology:te": {
+              "te-link-attributes": {
+                "name": "Link 2 between Node B and Node C (forward direction)",
+                "interface-switching-capability": [
+                  {
+                    "switching-capability": "ietf-layer0-types:switching-flexi-grid-lsc",
+                    "encoding": "ietf-te-types:lsp-encoding-lambda"
+                  }
+                ],
+                "label-restrictions": {
+                  "label-restriction": [
+                    {
+                      "index": 1,
+                      "restriction": "inclusive",
+                      "ietf-flexi-grid-topology:flexi-grid-label-range": {
+                        "grid-type": "ietf-layer0-types:flexi-grid-dwdm",
+                        "flexi-grid": {
+                          "slot-width-granularity": "ietf-layer0-types:flexi-swg-12p5ghz",
+                          "min-slot-width-factor": 2,
+                          "max-slot-width-factor": 8
+                        }
+                      },
+                      "label-start": {
+                        "te-label": {
+                          "ietf-flexi-grid-topology:flexi-grid-label": {
+                            "flexi-n": -30
+                          },
+                          "direction": "forward"
+                        }
+                      },
+                      "label-end": {
+                        "te-label": {
+                          "ietf-flexi-grid-topology:flexi-grid-label": {
+                            "flexi-n": 30
+                          },
+                          "direction": "forward"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "link-id": "example:link/Link-2-reverse",
+            "source": {
+              "source-node": "example:C",
+              "source-tp": "example:C-2"
+            },
+            "destination": {
+              "dest-node": "example:B",
+              "dest-tp": "example:B-2"
+            },
+            "ietf-te-topology:te": {
+              "te-link-attributes": {
+                "name": "Link 2 between Node B and Node C (reverse direction)"
+              }
+            }
+          },
+          {
+            "link-id": "example:link/Link-3-forward",
+            "source": {
+              "source-node": "example:C",
+              "source-tp": "example:C-3"
+            },
+            "destination": {
+              "dest-node": "example:E",
+              "dest-tp": "example:E-3"
+            },
+            "ietf-te-topology:te": {
+              "te-link-attributes": {
+                "name": "Link 3 between Node C and Node E (forward direction)",
+                "interface-switching-capability": [
+                  {
+                    "switching-capability": "ietf-layer0-types:switching-flexi-grid-lsc",
+                    "encoding": "ietf-te-types:lsp-encoding-lambda"
+                  }
+                ],
+                "label-restrictions": {
+                  "label-restriction": [
+                    {
+                      "index": 1,
+                      "restriction": "inclusive",
+                      "ietf-flexi-grid-topology:flexi-grid-label-range": {
+                        "grid-type": "ietf-layer0-types:flexi-grid-dwdm",
+                        "flexi-grid": {
+                          "slot-width-granularity": "ietf-layer0-types:flexi-swg-12p5ghz",
+                          "min-slot-width-factor": 2,
+                          "max-slot-width-factor": 8
+                        }
+                      },
+                      "label-start": {
+                        "te-label": {
+                          "ietf-flexi-grid-topology:flexi-grid-label": {
+                            "flexi-n": -30
+                          },
+                          "direction": "forward"
+                        }
+                      },
+                      "label-end": {
+                        "te-label": {
+                          "ietf-flexi-grid-topology:flexi-grid-label": {
+                            "flexi-n": 30
+                          },
+                          "direction": "forward"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "link-id": "example:link/Link-3-reverse",
+            "source": {
+              "source-node": "example:E",
+              "source-tp": "example:E-3"
+            },
+            "destination": {
+              "dest-node": "example:C",
+              "dest-tp": "example:C-3"
+            },
+            "ietf-te-topology:te": {
+              "te-link-attributes": {
+                "name": "Link 3 between Node C and Node E (reverse direction)"
+              }
+            }
+          },
+          {
+            "link-id": "example:link/Link-4-forward",
+            "source": {
+              "source-node": "example:A",
+              "source-tp": "example:A-4"
+            },
+            "destination": {
+              "dest-node": "example:D",
+              "dest-tp": "example:D-4"
+            },
+            "ietf-te-topology:te": {
+              "te-link-attributes": {
+                "name": "Link 4 between Node A and Node D (forward direction)",
+                "interface-switching-capability": [
+                  {
+                    "switching-capability": "ietf-layer0-types:switching-flexi-grid-lsc",
+                    "encoding": "ietf-te-types:lsp-encoding-lambda"
+                  }
+                ],
+                "label-restrictions": {
+                  "label-restriction": [
+                    {
+                      "index": 1,
+                      "restriction": "inclusive",
+                      "ietf-flexi-grid-topology:flexi-grid-label-range": {
+                        "grid-type": "ietf-layer0-types:flexi-grid-dwdm",
+                        "flexi-grid": {
+                          "slot-width-granularity": "ietf-layer0-types:flexi-swg-12p5ghz",
+                          "min-slot-width-factor": 2,
+                          "max-slot-width-factor": 8
+                        }
+                      },
+                      "label-start": {
+                        "te-label": {
+                          "ietf-flexi-grid-topology:flexi-grid-label": {
+                            "flexi-n": -30
+                          },
+                          "direction": "forward"
+                        }
+                      },
+                      "label-end": {
+                        "te-label": {
+                          "ietf-flexi-grid-topology:flexi-grid-label": {
+                            "flexi-n": 30
+                          },
+                          "direction": "forward"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "link-id": "example:link/Link-4-reverse",
+            "source": {
+              "source-node": "example:D",
+              "source-tp": "example:D-4"
+            },
+            "destination": {
+              "dest-node": "example:A",
+              "dest-tp": "example:A-4"
+            },
+            "ietf-te-topology:te": {
+              "te-link-attributes": {
+                "name": "Link 4 between Node A and Node D (reverse direction)"
+              }
+            }
+          },
+          {
+            "link-id": "example:link/Link-5-forward",
+            "source": {
+              "source-node": "example:D",
+              "source-tp": "example:D-5"
+            },
+            "destination": {
+              "dest-node": "example:E",
+              "dest-tp": "example:E-5"
+            },
+            "ietf-te-topology:te": {
+              "te-link-attributes": {
+                "name": "Link 5 between Node D and Node E (forward direction)",
+                "interface-switching-capability": [
+                  {
+                    "switching-capability": "ietf-layer0-types:switching-flexi-grid-lsc",
+                    "encoding": "ietf-te-types:lsp-encoding-lambda"
+                  }
+                ],
+                "label-restrictions": {
+                  "label-restriction": [
+                    {
+                      "index": 1,
+                      "restriction": "inclusive",
+                      "ietf-flexi-grid-topology:flexi-grid-label-range": {
+                        "grid-type": "ietf-layer0-types:flexi-grid-dwdm",
+                        "flexi-grid": {
+                          "slot-width-granularity": "ietf-layer0-types:flexi-swg-12p5ghz",
+                          "min-slot-width-factor": 2,
+                          "max-slot-width-factor": 8
+                        }
+                      },
+                      "label-start": {
+                        "te-label": {
+                          "ietf-flexi-grid-topology:flexi-grid-label": {
+                            "flexi-n": -30
+                          },
+                          "direction": "forward"
+                        }
+                      },
+                      "label-end": {
+                        "te-label": {
+                          "ietf-flexi-grid-topology:flexi-grid-label": {
+                            "flexi-n": 30
+                          },
+                          "direction": "forward"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "link-id": "example:link/Link-5-reverse",
+            "source": {
+              "source-node": "example:E",
+              "source-tp": "example:E-5"
+            },
+            "destination": {
+              "dest-node": "example:D",
+              "dest-tp": "example:D-5"
+            },
+            "ietf-te-topology:te": {
+              "te-link-attributes": {
+                "name": "Link 5 between Node D and Node E (reverse direction)"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
