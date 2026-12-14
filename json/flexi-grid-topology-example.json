@@ -15,7 +15,7 @@
         "node": [
           {
             "node-id": "example:A",
-            "ietf-te-topology:te-node-id": "192.0.0.1",
+            "ietf-te-topology:te-node-id": "192.0.2.1",
             "ietf-te-topology:te": {
               "te-node-attributes": {
                 "name": "Flexi-grid Node A",
@@ -49,7 +49,7 @@
           },
           {
             "node-id": "example:B",
-            "ietf-te-topology:te-node-id": "192.0.0.2",
+            "ietf-te-topology:te-node-id": "192.0.2.2",
             "ietf-te-topology:te": {
               "te-node-attributes": {
                 "name": "Flexi-grid Node B",
@@ -75,7 +75,7 @@
           },
           {
             "node-id": "example:C",
-            "ietf-te-topology:te-node-id": "192.0.0.3",
+            "ietf-te-topology:te-node-id": "192.0.2.3",
             "ietf-te-topology:te": {
               "te-node-attributes": {
                 "name": "Flexi-grid Node C",
@@ -101,7 +101,7 @@
           },
           {
             "node-id": "example:D",
-            "ietf-te-topology:te-node-id": "192.0.0.4",
+            "ietf-te-topology:te-node-id": "192.0.2.4",
             "ietf-te-topology:te": {
               "te-node-attributes": {
                 "name": "Flexi-grid Node D",
@@ -127,7 +127,7 @@
           },
           {
             "node-id": "example:E",
-            "ietf-te-topology:te-node-id": "192.0.0.5",
+            "ietf-te-topology:te-node-id": "192.0.2.5",
             "ietf-te-topology:te": {
               "te-node-attributes": {
                 "name": "Flexi-grid Node E",
