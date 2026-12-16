@@ -256,13 +256,11 @@ E, the flexi-grid topology YANG model is populated with all the
 elements of the network:
 
 - The transponders within nodes A and E are represented as Tunnel
-Termination Points (TTPs), together with their local link
-connectivity towards the node interfaces.  The identifiers, addresses
+Termination Points (TTPs).  The identifiers, addresses
 and interfaces of nodes A and E are also provided.
 
 - Nodes B, C and D are described in the same way, with their
-identifiers, addresses and interfaces, as well as the connectivity
-matrix between their interfaces.
+identifiers, addresses and interfaces.
 
 - Links 1 to 5, which interconnect the nodes, are described together
 with the flexi-grid labels that are available on each of them.
@@ -280,6 +278,9 @@ extends the generic TE network topology data model {{!RFC8795}}.
 Specifically, the "ietf-flexi-grid-topology" YANG module augments the
 "ietf-te-topology" module following the guidelines provided in
 {{Section 6 of !RFC8795}}.
+
+Per the definition of {{?RFC8309}} and {{?RFC8969}},
+the YANG data model defined in this document is a network model.
 
 Common types, identities, and groupings defined in {{!I-D.ietf-ccamp-rfc9093-bis}} are
 reused in this document.
@@ -332,9 +333,9 @@ shown in {{fig-network-type}}.
 ~~~~
 {: #fig-network-type title="Flexi-Grid Topology Augmentation"}
 
-A flexi-grid-node presence container is specified, augmenting the
-generic TE node attributes, to indicate that the TE node is a Flexi-
-Grid node as shown in {{fig-node-type}}.
+A network can contain more than one technology.
+The flexi-grid-node presence container shown in {{fig-node-type}} therefore
+identifies which TE nodes of the network are flexi-grid nodes.
 
 ~~~~ ascii-art
           augment /nw:networks/nw:network/nw:node/tet:te
@@ -363,11 +364,23 @@ The model augments all the occurrences of the label-restriction list
 in {{!RFC8795}} with flexi-grid technology specific attributes using the
 flexi-grid-label-range-info grouping defined in {{!I-D.ietf-ccamp-rfc9093-bis}}.
 
+A network can contain more than one technology, therefore the
+flexi-grid-label-range presence container identifies which label restriction
+are providing flexi-grid label ranges.
+
 Moreover, following the guidelines in {{!RFC8795}}, the model augments
-all the occurrences of the te-label container with the flexi-grid
-technology specific attributes using the flexi-grid-label-start-end,
-flexi-grid-label-hop and flexi-grid-label-step groupings defined in
-{{!I-D.ietf-ccamp-rfc9093-bis}}.
+all the occurrences of the label start, label end, label step and label hop
+with the flexi-grid technology specific attributes using
+the flexi-grid-label-start-end, flexi-grid-label-step and flexi-grid-label-hop groupings
+defined in {{!I-D.ietf-ccamp-rfc9093-bis}}.
+The attributes of a label start, label end or label hop are placed within
+a flexi-grid-label container, and those of a label step within a
+flexi-grid-label-step container, so that the technology of the label
+is explicit in the encoded data.
+
+When flexi-ncfg is not present its default value (6.25 GHz) applies.
+The flexi-n-step leaf has no default value; when it is not present,
+every value of N within the range is available.
 
 Apart from the flexi-grid-topology network type itself, the
 augmentations of the data nodes that are located within a network
@@ -445,8 +458,8 @@ flexi-grid-label-range:
   failures to set up services, inefficient use of the spectrum, or
   interference with existing services.
 
-flexi-grid labels:
-: The data nodes of the "flexi-grid" case (flexi-n, flexi-m,
+flexi-grid-label and flexi-grid-label-step:
+: These containers and their child nodes (flexi-n, flexi-m,
   flexi-ncfg, flexi-n-step and the frequency-slots container) are
   added to the label-start, label-end, label-step and label-hop
   occurrences of the TE topology model.  They identify the frequency
@@ -510,6 +523,13 @@ registry group.
 The complete tree diagram of the ietf-flexi-grid-topology module is
 shown below.  The meaning of the symbols is defined in {{?RFC8340}}.
 
+> The tree diagrams include nodes that are marked as obsolete:
+the "flexi-grid-channel-spacing" leaf and the "super" case with its "subcarrier-flexi-n" list.
+> These nodes are not defined in this document.
+> They are part of the groupings imported from "ietf-layer0-types" {{?I-D.ietf-ccamp-rfc9093-bis}},
+where they are obsolete, and they are replaced by the "flexi-ncfg"
+leaf and by the "multi" case with its "frequency-slots" container, respectively.
+
 ~~~~ ascii-art
 {::include-fold ./ietf-flexi-grid-topology.tree}
 ~~~~
@@ -517,7 +537,7 @@ shown below.  The meaning of the symbols is defined in {{?RFC8340}}.
 
 # JSON Example
 
-This appendix provides an example of a JSON-encoded {{?RFC7951}} instance data tree
+This appendix provides an example of a JSON-encoded {{?RFC7951}} instance configuration data tree
 that instantiates the "ietf-flexi-grid-topology" module for the flexi-grid topology
 depicted in {{fig-topo}} of {{example}}.
 The JSON payload is folded using the mechanism defined in {{?RFC8792}}.
