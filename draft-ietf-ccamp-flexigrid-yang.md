@@ -568,3 +568,15 @@ FPU19/05678).
 
 Thanks to Adrian Farrel for reviewing this document and assisting
 with conversion to XML.
+
+The authors would like to thank
+Mahesh Jethanandani and Xufeng Liu
+for their
+YANG doctor
+early reviews.
+
+The authors would like to thank
+Dhruv Dhody
+for their
+Routing Area Directorate (Rtgdir)
+IETF LC review.
