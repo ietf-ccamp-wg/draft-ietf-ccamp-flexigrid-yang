@@ -1056,7 +1056,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Lopez de Vergara, et al.</td>
-<td class="center">Expires 18 June 2027</td>
+<td class="center">Expires 24 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1069,12 +1069,12 @@ svg {
 <dd class="internet-draft">draft-ietf-ccamp-flexigrid-yang-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-15" class="published">15 December 2026</time>
+<time datetime="2026-12-21" class="published">21 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-18">18 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-24">24 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1143,7 +1143,7 @@ models that describe network and traffic engineering topologies.<a href="#sectio
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 18 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 24 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1471,14 +1471,12 @@ elements of the network:<a href="#section-4-3" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-4-4.1">
           <p id="section-4-4.1.1">The transponders within nodes A and E are represented as Tunnel
-Termination Points (TTPs), together with their local link
-connectivity towards the node interfaces.  The identifiers, addresses
+Termination Points (TTPs).  The identifiers, addresses
 and interfaces of nodes A and E are also provided.<a href="#section-4-4.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-4-4.2">
           <p id="section-4-4.2.1">Nodes B, C and D are described in the same way, with their
-identifiers, addresses and interfaces, as well as the connectivity
-matrix between their interfaces.<a href="#section-4-4.2.1" class="pilcrow">¶</a></p>
+identifiers, addresses and interfaces.<a href="#section-4-4.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-4-4.3">
           <p id="section-4-4.3.1">Links 1 to 5, which interconnect the nodes, are described together
@@ -1504,14 +1502,16 @@ extends the generic TE network topology data model <span>[<a href="#RFC8795" cla
 Specifically, the "ietf-flexi-grid-topology" YANG module augments the
 "ietf-te-topology" module following the guidelines provided in
 <span><a href="https://rfc-editor.org/rfc/rfc8795#section-6" class="relref">Section 6</a> of [<a href="#RFC8795" class="cite xref">RFC8795</a>]</span>.<a href="#section-5-1" class="pilcrow">¶</a></p>
-<p id="section-5-2">Common types, identities, and groupings defined in <span>[<a href="#I-D.ietf-ccamp-rfc9093-bis" class="cite xref">I-D.ietf-ccamp-rfc9093-bis</a>]</span> are
-reused in this document.<a href="#section-5-2" class="pilcrow">¶</a></p>
-<p id="section-5-3"><a href="#fig-model-hierarchy" class="auto internal xref">Figure 2</a> illustrates the augmentation relationship
+<p id="section-5-2">Per the definition of <span>[<a href="#RFC8309" class="cite xref">RFC8309</a>]</span> and <span>[<a href="#RFC8969" class="cite xref">RFC8969</a>]</span>,
+the YANG data model defined in this document is a network model.<a href="#section-5-2" class="pilcrow">¶</a></p>
+<p id="section-5-3">Common types, identities, and groupings defined in <span>[<a href="#I-D.ietf-ccamp-rfc9093-bis" class="cite xref">I-D.ietf-ccamp-rfc9093-bis</a>]</span> are
+reused in this document.<a href="#section-5-3" class="pilcrow">¶</a></p>
+<p id="section-5-4"><a href="#fig-model-hierarchy" class="auto internal xref">Figure 2</a> illustrates the augmentation relationship
 between the "ietf-flexi-grid-topology" and "ietf-te-topology" YANG
-modules.<a href="#section-5-3" class="pilcrow">¶</a></p>
+modules.<a href="#section-5-4" class="pilcrow">¶</a></p>
 <span id="name-relationship-between-flexi-"></span><div id="fig-model-hierarchy">
 <figure id="figure-2">
-        <div class="alignLeft art-ascii-art art-text artwork" id="section-5-4.1">
+        <div class="alignLeft art-ascii-art art-text artwork" id="section-5-5.1">
 <pre>
                         +-------------------------+
            TE generic   |    ietf-te-topology     |
@@ -1529,18 +1529,18 @@ modules.<a href="#section-5-3" class="pilcrow">¶</a></p>
 <a href="#name-relationship-between-flexi-" class="selfRef">Relationship between Flexi-Grid and TE topology models</a>
         </figcaption></figure>
 </div>
-<p id="section-5-5">The entities and TE attributes, such as node, termination points and
+<p id="section-5-6">The entities and TE attributes, such as node, termination points and
 links, are still applicable for describing a flexi-grid topology and
 the model presented in this document only specifies the technology-
-specific attributes/information.<a href="#section-5-5" class="pilcrow">¶</a></p>
-<p id="section-5-6">The flexi-grid specific attributes and label format are defined in
+specific attributes/information.<a href="#section-5-6" class="pilcrow">¶</a></p>
+<p id="section-5-7">The flexi-grid specific attributes and label format are defined in
 <span>[<a href="#RFC7699" class="cite xref">RFC7699</a>]</span>, including the grid type, nominal central frequency granularity, slot width
 granularity, n and m parameters.  A collection of common data types
 have also been specified in <span>[<a href="#I-D.ietf-ccamp-rfc9093-bis" class="cite xref">I-D.ietf-ccamp-rfc9093-bis</a>]</span>, and used in this document for
-augmentation of the generic TE topology model.<a href="#section-5-6" class="pilcrow">¶</a></p>
-<p id="section-5-7">The following subsections describe the augmentations using excerpts
+augmentation of the generic TE topology model.<a href="#section-5-7" class="pilcrow">¶</a></p>
+<p id="section-5-8">The following subsections describe the augmentations using excerpts
 of the tree diagram.  The complete tree diagram of the module is
-provided in <a href="#tree" class="auto internal xref">Appendix A</a>.<a href="#section-5-7" class="pilcrow">¶</a></p>
+provided in <a href="#tree" class="auto internal xref">Appendix A</a>.<a href="#section-5-8" class="pilcrow">¶</a></p>
 <div id="augmentations-for-flexi-grid-topology-and-node">
 <section id="section-5.1">
         <h3 id="name-augmentations-for-flexi-gri">
@@ -1563,9 +1563,9 @@ shown in <a href="#fig-network-type" class="auto internal xref">Figure 3</a>.<a 
 <a href="#name-flexi-grid-topology-augment" class="selfRef">Flexi-Grid Topology Augmentation</a>
           </figcaption></figure>
 </div>
-<p id="section-5.1-4">A flexi-grid-node presence container is specified, augmenting the
-generic TE node attributes, to indicate that the TE node is a Flexi-
-Grid node as shown in <a href="#fig-node-type" class="auto internal xref">Figure 4</a>.<a href="#section-5.1-4" class="pilcrow">¶</a></p>
+<p id="section-5.1-4">A network can contain more than one technology.
+The flexi-grid-node presence container shown in <a href="#fig-node-type" class="auto internal xref">Figure 4</a> therefore
+identifies which TE nodes of the network are flexi-grid nodes.<a href="#section-5.1-4" class="pilcrow">¶</a></p>
 <span id="name-flexi-grid-node-augmentatio"></span><div id="fig-node-type">
 <figure id="figure-4">
           <div class="alignLeft art-ascii-art art-text artwork" id="section-5.1-5.1">
@@ -1604,19 +1604,29 @@ for the te-bandwidth containers defined in <span>[<a href="#RFC8795" class="cite
 <p id="section-5.3-1">The model augments all the occurrences of the label-restriction list
 in <span>[<a href="#RFC8795" class="cite xref">RFC8795</a>]</span> with flexi-grid technology specific attributes using the
 flexi-grid-label-range-info grouping defined in <span>[<a href="#I-D.ietf-ccamp-rfc9093-bis" class="cite xref">I-D.ietf-ccamp-rfc9093-bis</a>]</span>.<a href="#section-5.3-1" class="pilcrow">¶</a></p>
-<p id="section-5.3-2">Moreover, following the guidelines in <span>[<a href="#RFC8795" class="cite xref">RFC8795</a>]</span>, the model augments
-all the occurrences of the te-label container with the flexi-grid
-technology specific attributes using the flexi-grid-label-start-end,
-flexi-grid-label-hop and flexi-grid-label-step groupings defined in
-<span>[<a href="#I-D.ietf-ccamp-rfc9093-bis" class="cite xref">I-D.ietf-ccamp-rfc9093-bis</a>]</span>.<a href="#section-5.3-2" class="pilcrow">¶</a></p>
-<p id="section-5.3-3">Apart from the flexi-grid-topology network type itself, the
+<p id="section-5.3-2">A network can contain more than one technology, therefore the
+flexi-grid-label-range presence container identifies which label restriction
+are providing flexi-grid label ranges.<a href="#section-5.3-2" class="pilcrow">¶</a></p>
+<p id="section-5.3-3">Moreover, following the guidelines in <span>[<a href="#RFC8795" class="cite xref">RFC8795</a>]</span>, the model augments
+all the occurrences of the label start, label end, label step and label hop
+with the flexi-grid technology specific attributes using
+the flexi-grid-label-start-end, flexi-grid-label-step and flexi-grid-label-hop groupings
+defined in <span>[<a href="#I-D.ietf-ccamp-rfc9093-bis" class="cite xref">I-D.ietf-ccamp-rfc9093-bis</a>]</span>.
+The attributes of a label start, label end or label hop are placed within
+a flexi-grid-label container, and those of a label step within a
+flexi-grid-label-step container, so that the technology of the label
+is explicit in the encoded data.<a href="#section-5.3-3" class="pilcrow">¶</a></p>
+<p id="section-5.3-4">When flexi-ncfg is not present its default value (6.25 GHz) applies.
+The flexi-n-step leaf has no default value; when it is not present,
+every value of N within the range is available.<a href="#section-5.3-4" class="pilcrow">¶</a></p>
+<p id="section-5.3-5">Apart from the flexi-grid-topology network type itself, the
 augmentations of the data nodes that are located within a network
 are conditional: they are valid only when the flexi-grid-topology
 network type is present in the network that contains them.  The
 augmentations of the TE link templates carry no such condition.  The
 templates are located under /nw:networks/tet:te/tet:templates, that
 is, outside any network, and therefore there is no network type
-against which a condition could be evaluated.<a href="#section-5.3-3" class="pilcrow">¶</a></p>
+against which a condition could be evaluated.<a href="#section-5.3-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -3408,9 +3418,9 @@ failures to set up services, inefficient use of the spectrum, or
 interference with existing services.<a href="#section-7-5.6.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="section-7-5.7">flexi-grid labels:</dt>
+<dt id="section-7-5.7">flexi-grid-label and flexi-grid-label-step:</dt>
         <dd style="margin-left: 1.5em" id="section-7-5.8">
-          <p id="section-7-5.8.1">The data nodes of the "flexi-grid" case (flexi-n, flexi-m,
+          <p id="section-7-5.8.1">These containers and their child nodes (flexi-n, flexi-m,
 flexi-ncfg, flexi-n-step and the frequency-slots container) are
 added to the label-start, label-end, label-step and label-hop
 occurrences of the TE topology model.  They identify the frequency
@@ -3576,6 +3586,10 @@ registry group.<a href="#section-8-3" class="pilcrow">¶</a></p>
         <dd>
 <span class="refAuthor">Bierman, A.</span>, <span class="refAuthor">Bjorklund, M.</span>, and <span class="refAuthor">K. Watsen</span>, <span class="refTitle">"RESTCONF Protocol"</span>, <span class="seriesInfo">RFC 8040</span>, <span class="seriesInfo">DOI 10.17487/RFC8040</span>, <time datetime="2017-01" class="refDate">January 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8040">https://www.rfc-editor.org/rfc/rfc8040</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="RFC8309">[RFC8309]</dt>
+        <dd>
+<span class="refAuthor">Wu, Q.</span>, <span class="refAuthor">Liu, W.</span>, and <span class="refAuthor">A. Farrel</span>, <span class="refTitle">"Service Models Explained"</span>, <span class="seriesInfo">RFC 8309</span>, <span class="seriesInfo">DOI 10.17487/RFC8309</span>, <time datetime="2018-01" class="refDate">January 2018</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8309">https://www.rfc-editor.org/rfc/rfc8309</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC8340">[RFC8340]</dt>
         <dd>
 <span class="refAuthor">Bjorklund, M.</span> and <span class="refAuthor">L. Berger, Ed.</span>, <span class="refTitle">"YANG Tree Diagrams"</span>, <span class="seriesInfo">BCP 215</span>, <span class="seriesInfo">RFC 8340</span>, <span class="seriesInfo">DOI 10.17487/RFC8340</span>, <time datetime="2018-03" class="refDate">March 2018</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8340">https://www.rfc-editor.org/rfc/rfc8340</a>&gt;</span>. </dd>
@@ -3587,6 +3601,10 @@ registry group.<a href="#section-8-3" class="pilcrow">¶</a></p>
 <dt id="RFC8792">[RFC8792]</dt>
         <dd>
 <span class="refAuthor">Watsen, K.</span>, <span class="refAuthor">Auerswald, E.</span>, <span class="refAuthor">Farrel, A.</span>, and <span class="refAuthor">Q. Wu</span>, <span class="refTitle">"Handling Long Lines in Content of Internet-Drafts and RFCs"</span>, <span class="seriesInfo">RFC 8792</span>, <span class="seriesInfo">DOI 10.17487/RFC8792</span>, <time datetime="2020-06" class="refDate">June 2020</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8792">https://www.rfc-editor.org/rfc/rfc8792</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8969">[RFC8969]</dt>
+        <dd>
+<span class="refAuthor">Wu, Q., Ed.</span>, <span class="refAuthor">Boucadair, M., Ed.</span>, <span class="refAuthor">Lopez, D.</span>, <span class="refAuthor">Xie, C.</span>, and <span class="refAuthor">L. Geng</span>, <span class="refTitle">"A Framework for Automating Service and Network Management with YANG"</span>, <span class="seriesInfo">RFC 8969</span>, <span class="seriesInfo">DOI 10.17487/RFC8969</span>, <time datetime="2021-01" class="refDate">January 2021</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8969">https://www.rfc-editor.org/rfc/rfc8969</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC9000">[RFC9000]</dt>
         <dd>
@@ -3612,7 +3630,17 @@ registry group.<a href="#section-8-3" class="pilcrow">¶</a></p>
       </h2>
 <p id="appendix-A-1">The complete tree diagram of the ietf-flexi-grid-topology module is
 shown below.  The meaning of the symbols is defined in <span>[<a href="#RFC8340" class="cite xref">RFC8340</a>]</span>.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
-<div class="alignLeft art-ascii-art art-text artwork" id="appendix-A-2">
+<ul class="normal ulEmpty">
+<li class="normal ulEmpty" id="appendix-A-2.1">
+          <p id="appendix-A-2.1.1">The tree diagrams include nodes that are marked as obsolete:
+the "flexi-grid-channel-spacing" leaf and the "super" case with its "subcarrier-flexi-n" list.
+These nodes are not defined in this document.
+They are part of the groupings imported from "ietf-layer0-types" <span>[<a href="#I-D.ietf-ccamp-rfc9093-bis" class="cite xref">I-D.ietf-ccamp-rfc9093-bis</a>]</span>,
+where they are obsolete, and they are replaced by the "flexi-ncfg"
+leaf and by the "multi" case with its "frequency-slots" container, respectively.<a href="#appendix-A-2.1.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
+<div class="alignLeft art-ascii-art art-text artwork" id="appendix-A-3">
 <pre>
 module: ietf-flexi-grid-topology
 
@@ -4704,7 +4732,7 @@ module: ietf-flexi-grid-topology
           o--rw flexi-grid-channel-spacing?   identityref
           +--rw flexi-ncfg?                   identityref
           +--rw flexi-n-step?                 uint8
-</pre><a href="#appendix-A-2" class="pilcrow">¶</a>
+</pre><a href="#appendix-A-3" class="pilcrow">¶</a>
 </div>
 </section>
 </div>
@@ -4713,7 +4741,7 @@ module: ietf-flexi-grid-topology
       <h2 id="name-json-example">
 <a href="#appendix-B" class="section-number selfRef">Appendix B. </a><a href="#name-json-example" class="section-name selfRef">JSON Example</a>
       </h2>
-<p id="appendix-B-1">This appendix provides an example of a JSON-encoded <span>[<a href="#RFC7951" class="cite xref">RFC7951</a>]</span> instance data tree
+<p id="appendix-B-1">This appendix provides an example of a JSON-encoded <span>[<a href="#RFC7951" class="cite xref">RFC7951</a>]</span> instance configuration data tree
 that instantiates the "ietf-flexi-grid-topology" module for the flexi-grid topology
 depicted in <a href="#fig-topo" class="auto internal xref">Figure 1</a> of <a href="#example" class="auto internal xref">Section 4</a>.
 The JSON payload is folded using the mechanism defined in <span>[<a href="#RFC8792" class="cite xref">RFC8792</a>]</span>.<a href="#appendix-B-1" class="pilcrow">¶</a></p>
@@ -5306,6 +5334,16 @@ the program for the training of university lecturers (Grant number:
 FPU19/05678).<a href="#appendix-C-2" class="pilcrow">¶</a></p>
 <p id="appendix-C-3">Thanks to Adrian Farrel for reviewing this document and assisting
 with conversion to XML.<a href="#appendix-C-3" class="pilcrow">¶</a></p>
+<p id="appendix-C-4">The authors would like to thank
+Mahesh Jethanandani and Xufeng Liu
+for their
+YANG doctor
+early reviews.<a href="#appendix-C-4" class="pilcrow">¶</a></p>
+<p id="appendix-C-5">The authors would like to thank
+Dhruv Dhody
+for their
+Routing Area Directorate (Rtgdir)
+IETF LC review.<a href="#appendix-C-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="contributors">

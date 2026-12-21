@@ -5,14 +5,14 @@
 CCAMP Working Group                               J. E. Lopez de Vergara
 Internet-Draft                                               Naudit HPCN
 Intended status: Standards Track                     D. Perdices Burrero
-Expires: 18 June 2027                     Universidad Autonoma de Madrid
+Expires: 24 June 2027                     Universidad Autonoma de Madrid
                                                                  D. King
                                                       Old Dog Consulting
                                                                   Y. Lee
                                                                  Samsung
                                                                 H. Zheng
                                                      Huawei Technologies
-                                                        15 December 2026
+                                                        21 December 2026
 
 
            A YANG Data Model for Flexi-Grid Optical Networks
@@ -59,7 +59,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 18 June 2027.
+   This Internet-Draft will expire on 24 June 2027.
 
 Copyright Notice
 
@@ -254,13 +254,11 @@ Table of Contents
    elements of the network:
 
    *  The transponders within nodes A and E are represented as Tunnel
-      Termination Points (TTPs), together with their local link
-      connectivity towards the node interfaces.  The identifiers,
-      addresses and interfaces of nodes A and E are also provided.
+      Termination Points (TTPs).  The identifiers, addresses and
+      interfaces of nodes A and E are also provided.
 
    *  Nodes B, C and D are described in the same way, with their
-      identifiers, addresses and interfaces, as well as the connectivity
-      matrix between their interfaces.
+      identifiers, addresses and interfaces.
 
    *  Links 1 to 5, which interconnect the nodes, are described together
       with the flexi-grid labels that are available on each of them.
@@ -278,6 +276,9 @@ Table of Contents
    Specifically, the "ietf-flexi-grid-topology" YANG module augments the
    "ietf-te-topology" module following the guidelines provided in
    Section 6 of [RFC8795].
+
+   Per the definition of [RFC8309] and [RFC8969], the YANG data model
+   defined in this document is a network model.
 
    Common types, identities, and groupings defined in
    [I-D.ietf-ccamp-rfc9093-bis] are reused in this document.
@@ -328,9 +329,9 @@ Table of Contents
 
               Figure 3: Flexi-Grid Topology Augmentation
 
-   A flexi-grid-node presence container is specified, augmenting the
-   generic TE node attributes, to indicate that the TE node is a Flexi-
-   Grid node as shown in Figure 4.
+   A network can contain more than one technology.  The flexi-grid-node
+   presence container shown in Figure 4 therefore identifies which TE
+   nodes of the network are flexi-grid nodes.
 
              augment /nw:networks/nw:network/nw:node/tet:te
                      /tet:te-node-attributes:
@@ -359,11 +360,23 @@ Table of Contents
    flexi-grid-label-range-info grouping defined in
    [I-D.ietf-ccamp-rfc9093-bis].
 
+   A network can contain more than one technology, therefore the flexi-
+   grid-label-range presence container identifies which label
+   restriction are providing flexi-grid label ranges.
+
    Moreover, following the guidelines in [RFC8795], the model augments
-   all the occurrences of the te-label container with the flexi-grid
-   technology specific attributes using the flexi-grid-label-start-end,
-   flexi-grid-label-hop and flexi-grid-label-step groupings defined in
-   [I-D.ietf-ccamp-rfc9093-bis].
+   all the occurrences of the label start, label end, label step and
+   label hop with the flexi-grid technology specific attributes using
+   the flexi-grid-label-start-end, flexi-grid-label-step and flexi-grid-
+   label-hop groupings defined in [I-D.ietf-ccamp-rfc9093-bis].  The
+   attributes of a label start, label end or label hop are placed within
+   a flexi-grid-label container, and those of a label step within a
+   flexi-grid-label-step container, so that the technology of the label
+   is explicit in the encoded data.
+
+   When flexi-ncfg is not present its default value (6.25 GHz) applies.
+   The flexi-n-step leaf has no default value; when it is not present,
+   every value of N within the range is available.
 
    Apart from the flexi-grid-topology network type itself, the
    augmentations of the data nodes that are located within a network are
@@ -2144,15 +2157,15 @@ Table of Contents
       resulting in failures to set up services, inefficient use of the
       spectrum, or interference with existing services.
 
-   flexi-grid labels:  The data nodes of the "flexi-grid" case (flexi-n,
-      flexi-m, flexi-ncfg, flexi-n-step and the frequency-slots
-      container) are added to the label-start, label-end, label-step and
-      label-hop occurrences of the TE topology model.  They identify the
-      frequency slots that bound a label restriction and the frequency
-      slots that are used by the hops of underlay paths.  Incorrect
-      values have the same effects as those described for flexi-grid-
-      label-range and, for underlay paths, misrepresent the spectrum
-      that is in use.
+   flexi-grid-label and flexi-grid-label-step:  These containers and
+      their child nodes (flexi-n, flexi-m, flexi-ncfg, flexi-n-step and
+      the frequency-slots container) are added to the label-start,
+      label-end, label-step and label-hop occurrences of the TE topology
+      model.  They identify the frequency slots that bound a label
+      restriction and the frequency slots that are used by the hops of
+      underlay paths.  Incorrect values have the same effects as those
+      described for flexi-grid-label-range and, for underlay paths,
+      misrepresent the spectrum that is in use.
 
    Some of the readable data nodes in this YANG module may be considered
    sensitive or vulnerable in some network environments.  It is thus
@@ -2310,6 +2323,10 @@ Table of Contents
               Protocol", RFC 8040, DOI 10.17487/RFC8040, January 2017,
               <https://www.rfc-editor.org/rfc/rfc8040>.
 
+   [RFC8309]  Wu, Q., Liu, W., and A. Farrel, "Service Models
+              Explained", RFC 8309, DOI 10.17487/RFC8309, January 2018,
+              <https://www.rfc-editor.org/rfc/rfc8309>.
+
    [RFC8340]  Bjorklund, M. and L. Berger, Ed., "YANG Tree Diagrams",
               BCP 215, RFC 8340, DOI 10.17487/RFC8340, March 2018,
               <https://www.rfc-editor.org/rfc/rfc8340>.
@@ -2324,6 +2341,11 @@ Table of Contents
               "Handling Long Lines in Content of Internet-Drafts and
               RFCs", RFC 8792, DOI 10.17487/RFC8792, June 2020,
               <https://www.rfc-editor.org/rfc/rfc8792>.
+
+   [RFC8969]  Wu, Q., Ed., Boucadair, M., Ed., Lopez, D., Xie, C., and
+              L. Geng, "A Framework for Automating Service and Network
+              Management with YANG", RFC 8969, DOI 10.17487/RFC8969,
+              January 2021, <https://www.rfc-editor.org/rfc/rfc8969>.
 
    [RFC9000]  Iyengar, J., Ed. and M. Thomson, Ed., "QUIC: A UDP-Based
               Multiplexed and Secure Transport", RFC 9000,
@@ -2343,6 +2365,15 @@ Appendix A.  Tree Diagram of the Flexi-Grid Topology Model
 
    The complete tree diagram of the ietf-flexi-grid-topology module is
    shown below.  The meaning of the symbols is defined in [RFC8340].
+
+      The tree diagrams include nodes that are marked as obsolete: the
+      "flexi-grid-channel-spacing" leaf and the "super" case with its
+      "subcarrier-flexi-n" list.  These nodes are not defined in this
+      document.  They are part of the groupings imported from "ietf-
+      layer0-types" [I-D.ietf-ccamp-rfc9093-bis], where they are
+      obsolete, and they are replaced by the "flexi-ncfg" leaf and by
+      the "multi" case with its "frequency-slots" container,
+      respectively.
 
    module: ietf-flexi-grid-topology
 
@@ -3438,9 +3469,10 @@ Appendix A.  Tree Diagram of the Flexi-Grid Topology Model
 Appendix B.  JSON Example
 
    This appendix provides an example of a JSON-encoded [RFC7951]
-   instance data tree that instantiates the "ietf-flexi-grid-topology"
-   module for the flexi-grid topology depicted in Figure 1 of Section 4.
-   The JSON payload is folded using the mechanism defined in [RFC8792].
+   instance configuration data tree that instantiates the "ietf-flexi-
+   grid-topology" module for the flexi-grid topology depicted in
+   Figure 1 of Section 4.  The JSON payload is folded using the
+   mechanism defined in [RFC8792].
 
    Because the links within the flexi-grid network are bidirectional and
    symmetrical, link attributes (e.g., support for flexi-grid switching
@@ -4027,6 +4059,12 @@ Acknowledgments
 
    Thanks to Adrian Farrel for reviewing this document and assisting
    with conversion to XML.
+
+   The authors would like to thank Mahesh Jethanandani and Xufeng Liu
+   for their YANG doctor early reviews.
+
+   The authors would like to thank Dhruv Dhody for their Routing Area
+   Directorate (Rtgdir) IETF LC review.
 
 Contributors
 
