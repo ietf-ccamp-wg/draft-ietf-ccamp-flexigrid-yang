@@ -366,7 +366,10 @@ flexi-grid-label-range-info grouping defined in {{!I-D.ietf-ccamp-rfc9093-bis}}.
 
 A network can contain more than one technology, therefore the
 flexi-grid-label-range presence container identifies which label restriction
-are providing flexi-grid label ranges.
+are providing flexi-grid label ranges. The leaves of the flexi-grid-label-range
+container have no default values. When a leaf is not present, no restriction on
+that parameter is reported, and the values that are supported are implementation
+specific.
 
 Moreover, following the guidelines in {{!RFC8795}}, the model augments
 all the occurrences of the label start, label end, label step and label hop
